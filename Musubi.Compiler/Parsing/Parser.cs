@@ -74,9 +74,7 @@ public class Parser(ExpanderOut input) : Consumer<Token>
                 TokenType.BinaryNumber,
                 TokenType.String,
                 TokenType.Char,
-                TokenType.Let,
-                TokenType.BeginMacro,
-                TokenType.BeginInclude
+                TokenType.Let
             )
         )
             ;

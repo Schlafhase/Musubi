@@ -36,9 +36,13 @@ namespace Musubi.Compiler.Scanning
 
         // marker tokens (produced by the expander)
         // TODO: turn these into trivia
-        BeginInclude,
-        EndInclude,
-        BeginMacro,
-        EndMacro,
+        // BeginInclude,
+        // EndInclude,
+        // BeginMacro,
+        // EndMacro,
+
+        // TODO: not implemented:
+        Hostcall, // _hostcall [id] [params] // calls a function in the io monad thingy
+        Needs, // #needs [identifiers] // tells the compiler to treat the listed identifiers as defined (for lsp and better diagnostics)
     }
 }

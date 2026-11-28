@@ -57,6 +57,8 @@ public sealed class Expander(
     private readonly List<Token> _expanded = [];
     private readonly Dictionary<string, List<Token>> _macros = macros ?? [];
 
+    private readonly List<Trivia> _extraLeadingTrivia = [];
+
     public ExpanderOut Expand()
     {
         if (_includedFrom.Contains(input.Context.Source.File.FullName))
@@ -155,107 +157,92 @@ public sealed class Expander(
             {
                 TrailingTrivia = [new EndMacro(), .. t.TrailingTrivia],
             };
-            addToken(
-                new Token(TokenType.BeginMacro, t.Lexeme, t.Line, t.Column, t.Filename)
-                {
-                    Index = _expanded.Count,
-                    Literal = t.Literal,
-                    LeadingTrivia = t.LeadingTrivia,
-                }
-            );
 
             foreach (Token c in content)
             {
                 addToken(c);
             }
 
-            _expanded.Add(
-                new Token(TokenType.EndMacro, "", t.Line, t.Range.End.Column, t.Filename)
-                {
-                    Index = _expanded.Count,
-                    TrailingTrivia = t.TrailingTrivia,
-                }
-            );
             return;
         }
 
         addToken(t);
     }
 
-    private void handleInclude(Token t)
+    private void handleInclude(Token includeToken)
     {
-        if (t.LastOnLine)
+        if (includeToken.LastOnLine)
         {
-            addToken(t);
-            errorLogger.AddDiagnostic(t.Range.End, Errors.NewlineInDirective);
+            // not a full include, don't treat it like one and just emit the #include token
+            addToken(includeToken);
+            errorLogger.AddDiagnostic(includeToken.Range.End, Errors.NewlineInDirective);
             // skip to safe point and discard this include
             SkipNextIf(t => t.Type is TokenType.Filename);
             return;
         }
 
-        Token targetToken = Advance();
+        Token filenameToken = Advance();
         List<Token> moduleContent = [];
-        string? target = targetToken.Literal as string;
 
-        if (targetToken.Type != TokenType.Filename)
+        if (filenameToken.Type != TokenType.Filename)
         {
+            // not a full include, don't treat it like one and just emit the #include token
+            addToken(includeToken);
             errorLogger.AddDiagnostic(
-                targetToken.Range,
+                filenameToken.Range,
                 Errors.UnexpectedToken,
                 TokenType.Filename,
-                targetToken.Type
+                filenameToken.Type
             );
+            return;
+        }
+
+        string target = (filenameToken.Literal as string)!;
+
+        try
+        {
+            moduleContent = getModule(target);
+        }
+        catch (FileNotFoundException)
+        {
+            errorLogger.AddDiagnostic(filenameToken.Range, Errors.FileNotFound);
+        }
+        catch (CircularIncludeException)
+        {
+            errorLogger.AddDiagnostic(filenameToken.Range, Errors.CircularInclude);
+        }
+        catch (DuplicateIncludeWarning)
+        {
+            errorLogger.AddDiagnostic(filenameToken.Range, Errors.DuplicateInclude);
+        }
+
+        string lexeme =
+            includeToken.Lexeme
+            + string.Concat(includeToken.TrailingTrivia.Select(tv => tv.ToString())) + filenameToken.Lexeme;
+
+        if (moduleContent.Count == 0)
+        {
+            // add trivia to next real token since module is empty
+            _extraLeadingTrivia.AddRange(includeToken.LeadingTrivia);
+            _extraLeadingTrivia.Add(new BeginInclude(target, lexeme));
+            _extraLeadingTrivia.Add(new EndInclude());
+            _extraLeadingTrivia.AddRange(filenameToken.TrailingTrivia);
         }
         else
         {
-            try
+            moduleContent[0].LeadingTrivia =
+            [
+                .. includeToken.LeadingTrivia,
+                new BeginInclude(target, lexeme),
+                .. moduleContent[0].LeadingTrivia,
+            ];
+            foreach (Token mt in moduleContent)
             {
-                moduleContent = getModule(target!);
+                addToken(mt);
             }
-            catch (FileNotFoundException)
-            {
-                errorLogger.AddDiagnostic(targetToken.Range, Errors.FileNotFound);
-            }
-            catch (CircularIncludeException)
-            {
-                errorLogger.AddDiagnostic(targetToken.Range, Errors.CircularInclude);
-            }
-            catch (DuplicateIncludeWarning)
-            {
-                errorLogger.AddDiagnostic(targetToken.Range, Errors.DuplicateInclude);
-            }
+            _extraLeadingTrivia.Add(new EndInclude());
+            _extraLeadingTrivia.AddRange(filenameToken.TrailingTrivia);
         }
-
-        _expanded.Add(
-            new(
-                TokenType.BeginInclude,
-                t.Lexeme
-                    + string.Concat(t.TrailingTrivia.Select(t => t.ToString()))
-                    + string.Concat(targetToken.LeadingTrivia.Select(t => t.ToString()))
-                    + targetToken.Lexeme,
-                t.Line,
-                t.Column,
-                t.Filename
-            )
-            {
-                Index = _expanded.Count,
-                LeadingTrivia = t.LeadingTrivia,
-                Literal = target,
-            }
-        );
-
-        foreach (Token mt in moduleContent)
-        {
-            addToken(mt);
-        }
-
-        _expanded.Add(
-            new(TokenType.EndInclude, "", t.Line, t.Column, t.Filename)
-            {
-                Index = _expanded.Count,
-                TrailingTrivia = targetToken.TrailingTrivia,
-            }
-        );
     }
 
     private List<Token> getModule(string target)
@@ -294,6 +281,13 @@ public sealed class Expander(
 
     private void addToken(Token t)
     {
-        _expanded.Add(t with { Index = _expanded.Count });
+        _expanded.Add(
+            t with
+            {
+                Index = _expanded.Count,
+                LeadingTrivia = [.. _extraLeadingTrivia, .. t.LeadingTrivia],
+            }
+        );
+        _extraLeadingTrivia.Clear();
     }
 }
