@@ -43,6 +43,6 @@ namespace Musubi.Compiler.Scanning
 
         // TODO: not implemented:
         Hostcall, // _hostcall [id] [params] // calls a function in the io monad thingy
-        Needs, // #needs [identifiers] // tells the compiler to treat the listed identifiers as defined (for lsp and better diagnostics)
+        Extern, // extern [identifier] // tells the compiler to treat the listed identifiers as defined (for lsp and better diagnostics)
     }
 }
