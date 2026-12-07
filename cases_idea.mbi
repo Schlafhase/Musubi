@@ -1,0 +1,89 @@
+; cases keyword like this:
+#include stdlib
+
+let
+  l := some_list
+in
+  l "list is nil"
+    (\x.\xs ->
+      cases (x =) (\f.f (length xs)) ->
+      (
+        "a" (= 0) -> "list is [\"a\"]",
+        "b" (= 0) -> "list is [\"b\"]",
+        _ ( = 0) -> "list is one element and not \"a\" or \"b\"", ; _ is wildcard (ignore constraint, always true)
+        "a" (!= 0) -> "list starts with \"a\"",
+        "b" (!= 0) -> "list starts with \"b\"",
+        _ (!= 0) -> "list has at least two elements",
+        _ _ -> "something weird happened"
+      )
+    )
+
+; ======= equivalent to: =========
+
+let
+  l := some_list
+in
+  l "list is nil"
+    (\x.\xs ->
+      let _CASES_CONSTRAINT1 := (x =), _CASES_CONSTRAINT2 := (\f.f (length xs)) in
+      if (_CASES_CONSTRAINT1 "a") and (_CASES_CONSTRAINT2 (= 0)) then
+        "list is [\"a\"]"
+      else
+        if (_CASES_CONSTRAINT1 "b") and (_CASES_CONSTRAINT2 (= 0)) then
+          "list is [\"b\"]"
+        else
+          if (_CASES_CONSTRAINT2 (= 0)) then ; note how the _CASES_CONSTRAINT1 is discarded here
+            "list is one element and not \"a\" or \"b\"",
+          else
+            if (_CASES_CONSTRAINT1 "a") and (_CASES_CONSTRAINT2 (!= 0)) then
+              "list starts with \"a\""
+            else
+              if (_CASES_CONSTRAINT1 "b") and (_CASES_CONSTRAINT2 (!= 0)) then
+                "list starts with \"b\""
+              else
+                if (_CASES_CONSTRAINT2 (!= 0)) then
+                  "list has at least two elements",
+                else ; if all constraints are discarded, remove the if since it would be an `if true ...` block
+                  "something weird happened"
+                end
+              end
+            end
+          end
+        end
+      end
+    )
+
+  ; ====== optimised: =====
+
+let
+  l := some_list
+in
+  l "list is nil"
+    (\x.\xs ->
+      let _CASES_CONSTRAINT1 := (x =), _CASES_CONSTRAINT2 := (\f.f (length xs)) in
+      if (_CASES_CONSTRAINT2 (= 0)) then
+        if (_CASES_CONSTRAINT1 "a") then
+          "list is [\"a\"]"
+        else
+          if (_CASES_CONSTRAINT1 "b") then
+            "list is [\"b\"]"
+          else
+            "list is one element and not \"a\" or \"b\""
+          end
+        end
+      else
+        if (_CASES_CONSTRAINT2 (!= 0)) then
+          if (_CASES_CONSTRAINT1 "a") then
+            "list starts with \"a\""
+          else
+            if (_CASES_CONSTRAINT1 "b") then
+              "list starts with \"b\""
+            else
+              "list has at least two elements"
+            end
+          end
+        else
+          "something weird happened"
+        end
+      end
+    )
