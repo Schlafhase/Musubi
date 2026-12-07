@@ -32,7 +32,6 @@ public class ExpanderTests()
         [
             TokenType.IncludeOnce,
             //
-            TokenType.BeginInclude,
             // inside basic.mbi
             TokenType.Let,
             TokenType.Identifier,
@@ -40,7 +39,6 @@ public class ExpanderTests()
             TokenType.Number,
             TokenType.In,
             //
-            TokenType.EndInclude,
             //
             TokenType.Define,
             TokenType.Identifier,
@@ -48,19 +46,21 @@ public class ExpanderTests()
             //
             TokenType.Identifier,
             // expanded from "->"
-            TokenType.BeginMacro,
             TokenType.String,
-            TokenType.EndMacro,
             //
             TokenType.IncludeOnce,
             TokenType.EOF,
         ];
 
         Assert.That(result.Tokens.Select(t => t.Type), Is.EqualTo(expected));
+        List<Trivia> allTrivia = [.. result.Tokens.SelectMany(t => t.LeadingTrivia)];
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(result.Tokens[1].Literal, Is.EqualTo("basic.mbi"));
-            Assert.That(result.Tokens[12].Literal, Is.EqualTo("->"));
+            Assert.That(
+                allTrivia.OfType<BeginInclude>().Select(i => i.IncludedFile),
+                Has.Member("basic.mbi")
+            );
+            Assert.That(allTrivia.OfType<BeginMacro>().Select(i => i.MacroName), Has.Member("->"));
         }
     }
 
@@ -71,9 +71,7 @@ public class ExpanderTests()
 
         TokenType[] expected =
         [
-            TokenType.BeginInclude,
             // inside nested.mbi
-            TokenType.BeginInclude,
             // inside nested2.mbi
             TokenType.String, // "hello"
             TokenType.Identifier, // @
@@ -81,13 +79,9 @@ public class ExpanderTests()
             TokenType.Identifier, // world
             TokenType.String, // "world"
             //
-            TokenType.EndInclude,
             //
-            TokenType.EndInclude,
             //
-            TokenType.BeginMacro,
             TokenType.String, // "world" from macro 'world'
-            TokenType.EndMacro,
             //
             TokenType.EOF,
         ];
@@ -105,12 +99,8 @@ public class ExpanderTests()
 
         TokenType[] expected =
         [
-            TokenType.BeginInclude,
             //
-            TokenType.BeginInclude, // empty because of the circular include
-            TokenType.EndInclude,
             //
-            TokenType.EndInclude,
             //
             TokenType.EOF,
         ];
@@ -137,19 +127,11 @@ public class ExpanderTests()
 
         TokenType[] expected =
         [
-            TokenType.BeginInclude, // include once.mbi
             TokenType.IncludeOnce,
             TokenType.Identifier, // something
-            TokenType.EndInclude,
             //
-            TokenType.BeginInclude, // include once.mbi (emit warning)
-            TokenType.EndInclude,
             //
-            TokenType.BeginInclude, // include includingOnce.mbi
-            TokenType.BeginInclude, // include once.mbi (no warning)
-            TokenType.EndInclude,
             TokenType.Identifier, // somethingElse
-            TokenType.EndInclude,
             //
             TokenType.EOF,
         ];
@@ -209,40 +191,48 @@ public class ExpanderTests()
 
         StringBuilder reconstructed = new();
 
+        int includeDepth = 0;
+        int macroDepth = 0;
+
         for (int i = 0; i < result.Tokens.Count; i++)
         {
             Token t = result.Tokens[i];
-            reconstructed.Append(string.Concat(t.LeadingTrivia.Select(tr => tr.ToString())));
-            if (t.Type is TokenType.BeginMacro)
+            foreach (Trivia tv in t.LeadingTrivia)
             {
-                reconstructed.Append(t.Literal as string);
-                while (i + 1 < result.Tokens.Count)
+                if (tv is BeginInclude bi)
                 {
-                    i++;
-                    if (result.Tokens[i].Type is TokenType.EndMacro)
+                    if (includeDepth == 0 && macroDepth == 0)
                     {
-                        t = result.Tokens[i];
-                        break;
+                        reconstructed.Append(bi.ToString());
                     }
+                    includeDepth++;
+                }
+                else if (tv is EndInclude)
+                {
+                    includeDepth--;
+                }
+                else if (tv is BeginMacro bm)
+                {
+                    if (includeDepth == 0 && macroDepth == 0)
+                    {
+                        reconstructed.Append(bm.ToString());
+                    }
+                    macroDepth++;
+                }
+                else if (tv is EndMacro)
+                {
+                    macroDepth--;
+                }
+                else if (includeDepth == 0 && macroDepth == 0)
+                {
+                    reconstructed.Append(tv.ToString());
                 }
             }
-            else if (t.Type is TokenType.BeginInclude)
+            if (includeDepth > 0 && macroDepth > 0)
             {
-                reconstructed.Append(t.Lexeme);
-                while (i + 1 < result.Tokens.Count)
-                {
-                    i++;
-                    if (result.Tokens[i].Type is TokenType.EndInclude)
-                    {
-                        t = result.Tokens[i];
-                        break;
-                    }
-                }
+                continue;
             }
-            else
-            {
-                reconstructed.Append(t.Lexeme);
-            }
+            reconstructed.Append(t.Lexeme);
             reconstructed.Append(string.Concat(t.TrailingTrivia.Select(tr => tr.ToString())));
         }
 

@@ -1,0 +1,3 @@
+; you can add a signature
+; isZero :: int -> bool
+extern isZero ; tells the compiler that isZero needs to be defined before including this module
