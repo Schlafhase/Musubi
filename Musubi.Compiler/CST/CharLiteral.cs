@@ -1,4 +1,4 @@
 namespace Musubi.Compiler.CST
 {
-    public class CharLiteral : Literal<char>;
+    public record CharLiteral : Literal<char>;
 }

@@ -1,4 +1,4 @@
 namespace Musubi.Compiler.CST
 {
-    public class LeftPartialInfixApplication : InfixApplication;
+    public record LeftPartialInfixApplication : InfixApplication;
 }

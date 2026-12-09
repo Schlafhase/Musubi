@@ -59,60 +59,45 @@ public class Parser(ExpanderOut input) : Consumer<Token>
         return doc;
     }
 
-    private CSTNode expression(int minBindingPrecedence = 0)
+    private CSTNode expression()
     {
-        CSTNode left = atom();
-
-        while (
-            check(
-                TokenType.Lambda,
-                TokenType.Identifier,
-                TokenType.LeftParen,
-                TokenType.Number,
-                TokenType.ScottNumber,
-                TokenType.ChurchNumber,
-                TokenType.BinaryNumber,
-                TokenType.String,
-                TokenType.Char,
-                TokenType.Let
-            )
-        )
-            ;
-
-        throw new NotImplementedException();
+        switch (Peek().Type)
+        {
+            case TokenType.Lambda:
+                return lambda();
+            case TokenType.Let:
+                return letin();
+            case TokenType.LeftParen:
+            case TokenType.Identifier:
+            case TokenType.Number:
+            case TokenType.BinaryNumber:
+            case TokenType.ScottNumber:
+            case TokenType.ChurchNumber:
+            case TokenType.Char:
+            case TokenType.String:
+                return infix();
+            default:
+                errorLogger.AddDiagnostic(Peek().Range, Errors.ExpectedExpression, Peek().Type);
+                return initNode<SyntaxError>();
+        }
     }
 
     private CSTNode atom()
     {
-        TokenType type = Peek().Type;
-        switch (type)
+        switch (Peek().Type)
         {
-            case TokenType.Lambda:
-                return lambda();
-            case TokenType.LeftParen:
-                return parens();
             case TokenType.Identifier:
-                Advance();
-                Identifier id = initNode<Identifier>();
-                id.Name = (string)Previous().Literal!;
-                return id;
-            case TokenType.ChurchNumber:
-            case TokenType.ScottNumber:
-            case TokenType.BinaryNumber:
+                Token t = Advance();
+                return initNode<Identifier>() with {Name = (string)t.Literal!};
             case TokenType.Number:
-                Advance();
-                NumberLiteral nl = initNode<NumberLiteral>();
-                nl.Value = (int)Previous().Literal!;
-                nl.Encoding = type switch
-                {
-                    TokenType.ChurchNumber => NumeralEncoding.Church,
-                    TokenType.ScottNumber => NumeralEncoding.Scott,
-                    TokenType.BinaryNumber => NumeralEncoding.Binary,
-                    _ => NumeralEncoding.Scott,
-                };
-                return nl;
-            case TokenType.Let:
-                return letin();
+            case TokenType.BinaryNumber:
+            case TokenType.ScottNumber:
+            case TokenType.ChurchNumber:
+            case TokenType.Char:
+            case TokenType.String:
+                return literal();
+            case TokenType.LeftParen:
+                return parentheses();
             default:
                 errorLogger.AddDiagnostic(Peek().Range, Errors.ExpectedExpression, Peek().Type);
                 return initNode<SyntaxError>();
@@ -121,7 +106,6 @@ public class Parser(ExpanderOut input) : Consumer<Token>
 
     private CSTNode letin()
     {
-        throw new NotImplementedException();
     }
 
     private CSTNode parens()
@@ -141,6 +125,15 @@ public class Parser(ExpanderOut input) : Consumer<Token>
             return types.Contains(TokenType.EOF);
         }
         return types.Contains(Peek().Type);
+    }
+
+    private bool expect(params TokenType[] types)
+    {
+        if (check(types))
+        {
+            return true;
+        }
+        errorLogger.AddDiagnostic(Peek().Range, Errors.ExpectedOneOf, types, Peek().Type);
     }
 
     private T initNode<T>()

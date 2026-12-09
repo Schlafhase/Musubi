@@ -1,6 +1,6 @@
 namespace Musubi.Compiler.CST
 {
-    public abstract class Literal<T> : CSTNode, ICSTDataNode<T>
+    public abstract record Literal<T> : CSTNode, ICSTDataNode<T>
     {
         public required T Value;
 

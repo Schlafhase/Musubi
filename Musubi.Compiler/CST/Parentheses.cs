@@ -1,3 +1,3 @@
 namespace Musubi.Compiler.CST;
 
-public sealed class Parentheses : CSTNonLeaf;
+public sealed record Parentheses : CSTNonLeaf;

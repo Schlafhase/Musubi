@@ -3,7 +3,7 @@ using Musubi.Compiler.Scanning;
 
 namespace Musubi.Compiler.CST
 {
-    public abstract class CSTNode
+    public abstract record CSTNode
     {
         public string Id = Guid.NewGuid().ToString().Replace("-", "");
         public string? DebugIdentifier;

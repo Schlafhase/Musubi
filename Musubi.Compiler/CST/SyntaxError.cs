@@ -1,4 +1,4 @@
 namespace Musubi.Compiler.CST
 {
-    public class SyntaxError : CSTNode; 
+    public record SyntaxError : CSTNode;
 }

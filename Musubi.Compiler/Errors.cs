@@ -89,7 +89,12 @@ namespace Musubi.Compiler
                 10,
                 Severity.Error,
                 "Expected expression but got token of type {0}"
-                );
+        );
+        public static readonly ErrorKind<PrettyList<TokenType>, TokenType> ExpectedOneOf = new(
+                11,
+                Severity.Error,
+                "Expected one of {0} but got {1}"
+        );
 
     }
 }

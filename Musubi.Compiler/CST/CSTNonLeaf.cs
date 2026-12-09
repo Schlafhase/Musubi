@@ -1,6 +1,6 @@
 namespace Musubi.Compiler.CST
 {
-    public abstract class CSTNonLeaf : CSTNode
+    public abstract record CSTNonLeaf : CSTNode
     {
         public List<CSTNode> Children = [];
     }
