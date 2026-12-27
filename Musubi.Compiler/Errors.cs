@@ -96,5 +96,11 @@ namespace Musubi.Compiler
                 "Expected one of {0} but got {1}"
         );
 
+        public static readonly ErrorKindNoArgs EmptyLetIn = new(
+                12,
+                Severity.Warning,
+                "Empty let-in expression."
+                );
+
     }
 }

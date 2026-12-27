@@ -1,6 +1,6 @@
 namespace Musubi.Compiler.CST
 {
-    public struct InfixOptions
+    public struct Fixity
     {
         public required Associativity Associativity;
         public required int BindingPrecedence;
@@ -9,7 +9,7 @@ namespace Musubi.Compiler.CST
     public sealed record Definition() : CSTNonLeaf, ICSTDataNode<string>
     {
         public required string Name;
-        public InfixOptions? InfixOptions;
+        public Fixity? InfixOptions;
 
         public string Data => Name;
     }

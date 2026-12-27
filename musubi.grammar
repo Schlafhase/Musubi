@@ -4,7 +4,7 @@ expression:   lambda | letin | infix
 lambda:       lambdaSym identifier "." expression
 infixKW:      "infix" | "infixl" | "infixr"
 letin:        "let" definition ("," definition)* ","? "in" expression
-definition:   identifier ":=" expression
+definition:   infixKW number identifier ":=" expression
 
 infix:        application (operator application)*
 application:  atom atom*
