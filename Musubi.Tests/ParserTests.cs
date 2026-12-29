@@ -28,12 +28,17 @@ namespace Musubi.Tests
         {
             ParserOut result = getResult(SharedValues.FacSourceNoIncludes, "factorial.mbi");
 
-            Assert.That(
-                result.CST.GetStringRepresentation(),
-                Is.EqualTo(
-                    "Document(LetIn(Definition[fac](Application(Identifier[rec] Parentheses(Lambda[fac](Lambda[n](Application(Application(Identifier[n] NumberLiteral[1]) Parentheses(Lambda[p](InfixApplication[*](Identifier[p] Parentheses(Application(Identifier[fac] Identifier[p])))))))))))))"
-                )
-            );
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(
+                    result.CST.GetStringRepresentation(),
+                    Is.EqualTo(
+                        "Document(LetIn(Definition[fac](Application(Identifier[rec] Parentheses(Lambda[fac](Lambda[n](Application(Application(Identifier[n] NumberLiteral[1]) Parentheses(Lambda[p](InfixApplication[*](Identifier[p] Parentheses(Application(Identifier[fac] Identifier[p])))))))))))))"
+                    )
+                );
+
+                Assert.That(result.Context.ErrorLogger.Items, Is.Empty);
+            }
         }
     }
 }

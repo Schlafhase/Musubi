@@ -1,6 +1,6 @@
 namespace Musubi.Compiler.CST
 {
-    public struct Fixity
+    public record class Fixity
     {
         public required Associativity Associativity;
         public required int BindingPrecedence;

@@ -86,21 +86,32 @@ namespace Musubi.Compiler
         );
 
         public static readonly ErrorKind<TokenType> ExpectedExpression = new(
-                10,
-                Severity.Error,
-                "Expected expression but got token of type {0}"
+            10,
+            Severity.Error,
+            "Expected expression but got token of type {0}"
         );
         public static readonly ErrorKind<PrettyList<TokenType>, TokenType> ExpectedOneOf = new(
-                11,
-                Severity.Error,
-                "Expected one of {0} but got {1}"
+            11,
+            Severity.Error,
+            "Expected one of {0} but got {1}"
         );
 
         public static readonly ErrorKindNoArgs EmptyLetIn = new(
-                12,
-                Severity.Warning,
-                "Empty let-in expression."
-                );
+            12,
+            Severity.Warning,
+            "Empty let-in expression."
+        );
 
+        public static readonly ErrorKindNoArgs NonAssociativeOperatorChaining = new(
+            13,
+            Severity.Error,
+            "Chaining non-associative operators with the same binding precedence is not allowed. Use parentheses to make evaluation order unambiguous."
+        );
+
+        public static readonly ErrorKindNoArgs OperatorMissingLeftOperand = new(
+            14,
+            Severity.Error,
+            "Operator is missing a left operand. To leave out the left operand intentionally, use parentheses."
+        );
     }
 }

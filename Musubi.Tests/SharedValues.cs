@@ -279,6 +279,7 @@ in
 """;
         public const string FacSourceNoIncludes = """
 let
+  infixl 10 * := 0,
   fac :=
     rec (\fac.\n. ; rec is the Z fix-point combinator
       n 1s (\p.n * (fac p))
