@@ -80,7 +80,7 @@ public class Parser(ExpanderOut input) : Consumer<Token>
         CSTNode toplevel = expression();
 
         Document doc = initNode<Document>();
-        doc.Children = [toplevel];
+        doc.Root = toplevel;
         return doc;
     }
 
@@ -145,6 +145,8 @@ public class Parser(ExpanderOut input) : Consumer<Token>
         }
     }
 
+    // NOTE: this hint is a bug in roslyn
+#pragma warning disable CA1859 // Use concrete types when possible for improved performance
     private CSTNode letin()
     {
         _start.Push(_current); // for the Let-in node
@@ -152,15 +154,26 @@ public class Parser(ExpanderOut input) : Consumer<Token>
         {
             return initNode<SyntaxError>();
         }
+
+        _start.Push(_current - 1);
         Token let = Previous();
+        Keyword letKeyword = initNode<Keyword>();
 
         List<CSTNode> definitions = [];
+        List<Keyword> punctuation = [];
 
         _start.Push(_current); // for the Definitions node
         while (!check(TokenType.EOF) && Previous().Type != TokenType.In)
         {
             definitions.Add(definition());
+            _start.Push(_current);
             expect(TokenType.ListSeparator, TokenType.In);
+            punctuation.Add(initNode<Keyword>());
+        }
+
+        if (punctuation.Count > 0)
+        {
+            punctuation.RemoveAt(punctuation.Count - 1);
         }
 
         if (Previous().Type != TokenType.In)
@@ -168,6 +181,10 @@ public class Parser(ExpanderOut input) : Consumer<Token>
             _start.Pop();
             return initNode<SyntaxError>();
         }
+
+        _start.Push(_current - 1);
+        Keyword inKeyword = initNode<Keyword>();
+
         if (definitions.Count == 0)
         {
             errorLogger.AddDiagnostic(
@@ -175,7 +192,15 @@ public class Parser(ExpanderOut input) : Consumer<Token>
                 Errors.EmptyLetIn
             );
         }
-        LetIn ret = initNode<LetIn>();
+
+        Definitions definitionsNode = initNode<Definitions>() with
+        {
+            DefinitionNodes = definitions,
+            PunctuationNodes = punctuation
+        };
+        // remove the `in` Keyword
+        definitionsNode.End = Source[_current - 2];
+        definitionsNode.EndIndex = _current - 2;
 
         CSTNode body = expression();
         foreach (CSTNode child in definitions)
@@ -185,11 +210,15 @@ public class Parser(ExpanderOut input) : Consumer<Token>
                 popFixity(def.Name);
             }
         }
-        Definitions definitionsNode = initNode<Definitions>() with { Children = definitions };
+
+        LetIn ret = initNode<LetIn>();
 
         return ret with
         {
-            Children = [definitionsNode, body],
+            LetToken = letKeyword,
+            Definitions = definitionsNode,
+            InToken = inKeyword,
+            Body = body,
         };
     }
 
@@ -203,17 +232,29 @@ public class Parser(ExpanderOut input) : Consumer<Token>
                 Advance();
             }
         }
+
         Token first = Peek();
         Fixity? fixity = null;
+        Keyword? infixToken = null;
+        NumberLiteral? bindingPrecedenceToken = null;
+
         if (check(TokenType.Infix, TokenType.Infixl, TokenType.Infixr))
         {
+            _start.Push(_current);
             Advance();
+            infixToken = initNode<Keyword>();
+
             if (!expect(TokenType.Number))
             {
                 skipToSafe();
                 return initNode<SyntaxError>();
             }
+
             int precedence = (int)Previous().Literal!;
+
+            _start.Push(_current - 1);
+            bindingPrecedenceToken = initNode<NumberLiteral>() with { Value = precedence };
+
             fixity = new()
             {
                 BindingPrecedence = precedence,
@@ -233,13 +274,30 @@ public class Parser(ExpanderOut input) : Consumer<Token>
             skipToSafe();
             return initNode<SyntaxError>();
         }
+
         string name = (string)Previous().Literal!;
+
+        _start.Push(_current - 1);
+        Identifier identifierToken = initNode<Identifier>() with { Name = name };
+
+        _start.Push(_current);
         expect(TokenType.Definition);
+        Keyword definitionToken = initNode<Keyword>();
+
         // if no `:=` is found, try parsing the body anyways
         CSTNode body = expression();
         pushFixity(name, fixity);
-        return initNode<Definition>() with { Name = name, Children = [body], Fixity = fixity };
+        return initNode<Definition>() with
+        {
+            Name = name,
+            InfixKeyword = infixToken,
+            BindingPrecedence = bindingPrecedenceToken,
+            Identifier = identifierToken,
+            DefinitionToken = definitionToken,
+            Body = body,
+        };
     }
+#pragma warning restore CA1859 // Use concrete types when possible for improved performance
 
     private CSTNode infix(int minBindingPrecedence = 0)
     {
@@ -256,7 +314,10 @@ public class Parser(ExpanderOut input) : Consumer<Token>
             {
                 break;
             }
+
+            _start.Push(_current);
             Token op = Advance();
+            Identifier opId = initNode<Identifier>() with { Name = (string)op.Literal! };
 
             bool last = check(TokenType.Lambda, TokenType.Let);
 
@@ -273,8 +334,10 @@ public class Parser(ExpanderOut input) : Consumer<Token>
             _start.Push(start);
             left = initNode<InfixApplication>() with
             {
+                LeftOperand = left,
+                Operator = opId,
+                RightOperand = right,
                 OperatorName = (string)op.Literal!,
-                Children = [left, right],
             };
 
             if (last)
@@ -333,11 +396,11 @@ public class Parser(ExpanderOut input) : Consumer<Token>
             if (check(TokenType.Lambda, TokenType.Let))
             {
                 arg = expression();
-                f = initNode<Application>() with { Children = [f, arg] };
+                f = initNode<Application>() with { Function = f, Argument = arg };
                 break;
             }
             arg = atom();
-            f = initNode<Application>() with { Children = [f, arg] };
+            f = initNode<Application>() with { Function = f, Argument = arg };
         }
         return f;
     }
@@ -345,10 +408,23 @@ public class Parser(ExpanderOut input) : Consumer<Token>
     private Parentheses parens()
     {
         _start.Push(_current);
+
+        _start.Push(_current);
         expect(TokenType.LeftParen);
+        Keyword leftParen = initNode<Keyword>();
+
         CSTNode body = parenBody();
+
+        _start.Push(_current);
         expect(TokenType.RightParen);
-        return initNode<Parentheses>() with { Children = [body] };
+        Keyword rightParen = initNode<Keyword>();
+
+        return initNode<Parentheses>() with
+        {
+            LeftParen = leftParen,
+            Body = body,
+            RightParen = rightParen,
+        };
     }
 
     private CSTNode parenBody()
@@ -356,16 +432,24 @@ public class Parser(ExpanderOut input) : Consumer<Token>
         _start.Push(_current);
         if (isInfix(Peek(), out _))
         {
+            _start.Push(_current);
             Token opOnlyRight = Advance();
+            Identifier opRightId = initNode<Identifier>() with
+            {
+                Name = (string)opOnlyRight.Literal!,
+            };
+
             if (Peek().Type == TokenType.RightParen)
             {
                 return initNode<Identifier>() with { Name = (string)opOnlyRight.Literal! };
             }
+
             CSTNode body = expression();
             return initNode<InfixApplicationOnlyRightOperand>() with
             {
                 OperatorName = (string)opOnlyRight.Literal!,
-                Children = [body],
+                Operator = opRightId,
+                RightOperand = body,
             };
         }
 
@@ -388,12 +472,15 @@ public class Parser(ExpanderOut input) : Consumer<Token>
             return left;
         }
 
+        _start.Push(_current);
         Token opOnlyLeft = Advance();
+        Identifier opLeftId = initNode<Identifier>();
 
         return initNode<InfixApplicationOnlyLeftOperand>() with
         {
             OperatorName = (string)opOnlyLeft.Literal!,
-            Children = [left],
+            Operator = opLeftId,
+            LeftOperand = left,
         };
     }
 
@@ -404,17 +491,35 @@ public class Parser(ExpanderOut input) : Consumer<Token>
         {
             return initNode<SyntaxError>();
         }
+        _start.Push(_current - 1);
+        Keyword lambdaKW = initNode<Keyword>();
+
         if (!expect(TokenType.Identifier))
         {
             return initNode<SyntaxError>();
         }
+
         string capturedName = (string)Previous().Literal!;
+        _start.Push(_current - 1);
+        Identifier capturedId = initNode<Identifier>() with { Name = capturedName };
+
         if (!expect(TokenType.Dot))
         {
             return initNode<SyntaxError>();
         }
+
+        _start.Push(_current - 1);
+        Keyword dotKW = initNode<Keyword>();
+
         CSTNode body = expression();
-        return initNode<Lambda>() with { CapturedVariable = capturedName, Children = [body] };
+        return initNode<Lambda>() with
+        {
+            CapturedVariable = capturedName,
+            LambdaToken = lambdaKW,
+            Captured = capturedId,
+            DotToken = dotKW,
+            Body = body,
+        };
     }
 
     private CSTNode literal()
