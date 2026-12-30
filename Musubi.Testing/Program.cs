@@ -21,5 +21,7 @@ in
   (fac 5s) | toString<ints>
 """;
 
-    ParserOut result = getResult(FacSourceNoIncludes, "factorial.mbi");
-    Console.WriteLine(result.CST.GetStringRepresentation());
+ParserOut result = getResult(FacSourceNoIncludes, "factorial.mbi");
+Console.WriteLine(result.CST.GetStringRepresentation(true));
+
+Console.WriteLine(result.CST.ToJson());

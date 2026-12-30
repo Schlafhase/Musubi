@@ -6,6 +6,8 @@ using Musubi.Compiler.Scanning;
 
 namespace Musubi.Compiler.Parsing;
 
+// TODO: add infix operator identifier to children of the node
+
 public readonly struct ParserOut
 {
     public required CSTNode CST { get; init; }
@@ -34,6 +36,7 @@ public class Parser(ExpanderOut input) : Consumer<Token>
         if (_fixity.TryGetValue(name, out Stack<Fixity?>? current))
         {
             current.Push(fixity);
+            return;
         }
         Stack<Fixity?> value = [];
         value.Push(fixity);
@@ -49,11 +52,11 @@ public class Parser(ExpanderOut input) : Consumer<Token>
     }
 
     private ErrorLogger errorLogger => input.Context.ErrorLogger;
-    private int _start;
+    private readonly Stack<int> _start = [];
 
-    private Token start => Source[_start];
+    private Token start => Source[_start.Peek()];
     private Token end => Source[_current - 1];
-    private int startIndex => _start;
+    private int startIndex => _start.Peek();
     private int endIndex => _current - 1;
 
     public ParserOut Parse()
@@ -73,7 +76,7 @@ public class Parser(ExpanderOut input) : Consumer<Token>
 
     private Document document()
     {
-        _start = _current;
+        _start.Push(_current);
         CSTNode toplevel = expression();
 
         Document doc = initNode<Document>();
@@ -100,6 +103,7 @@ public class Parser(ExpanderOut input) : Consumer<Token>
                 return infix();
             default:
                 errorLogger.AddDiagnostic(Peek().Range, Errors.ExpectedExpression, Peek().Type);
+                _start.Push(_current);
                 return initNode<SyntaxError>();
         }
     }
@@ -122,6 +126,7 @@ public class Parser(ExpanderOut input) : Consumer<Token>
         switch (Peek().Type)
         {
             case TokenType.Identifier:
+                _start.Push(_current);
                 Token t = Advance();
                 return initNode<Identifier>() with { Name = (string)t.Literal! };
             case TokenType.Number:
@@ -134,6 +139,7 @@ public class Parser(ExpanderOut input) : Consumer<Token>
             case TokenType.LeftParen:
                 return parens();
             default:
+                _start.Push(_current);
                 errorLogger.AddDiagnostic(Peek().Range, Errors.ExpectedExpression, Peek().Type);
                 return initNode<SyntaxError>();
         }
@@ -141,6 +147,7 @@ public class Parser(ExpanderOut input) : Consumer<Token>
 
     private CSTNode letin()
     {
+        _start.Push(_current); // for the Let-in node
         if (!expect(TokenType.Let))
         {
             return initNode<SyntaxError>();
@@ -149,13 +156,16 @@ public class Parser(ExpanderOut input) : Consumer<Token>
 
         List<CSTNode> definitions = [];
 
+        _start.Push(_current); // for the Definitions node
         while (!check(TokenType.EOF) && Previous().Type != TokenType.In)
         {
             definitions.Add(definition());
             expect(TokenType.ListSeparator, TokenType.In);
         }
+
         if (Previous().Type != TokenType.In)
         {
+            _start.Pop();
             return initNode<SyntaxError>();
         }
         if (definitions.Count == 0)
@@ -165,6 +175,8 @@ public class Parser(ExpanderOut input) : Consumer<Token>
                 Errors.EmptyLetIn
             );
         }
+        LetIn ret = initNode<LetIn>();
+
         CSTNode body = expression();
         foreach (CSTNode child in definitions)
         {
@@ -173,18 +185,17 @@ public class Parser(ExpanderOut input) : Consumer<Token>
                 popFixity(def.Name);
             }
         }
-        return new LetIn()
+        Definitions definitionsNode = initNode<Definitions>() with { Children = definitions };
+
+        return ret with
         {
-            Start = let,
-            StartIndex = let.Index,
-            End = Previous(),
-            EndIndex = endIndex,
-            Children = [initNode<Definitions>() with { Children = definitions }, body],
+            Children = [definitionsNode, body],
         };
     }
 
     private CSTNode definition()
     {
+        _start.Push(_current);
         void skipToSafe()
         {
             while (!check(TokenType.EOF, TokenType.In, TokenType.ListSeparator))
@@ -227,11 +238,12 @@ public class Parser(ExpanderOut input) : Consumer<Token>
         // if no `:=` is found, try parsing the body anyways
         CSTNode body = expression();
         pushFixity(name, fixity);
-        return initNode<Definition>() with { Name = name, Children = [body] };
+        return initNode<Definition>() with { Name = name, Children = [body], Fixity = fixity };
     }
 
     private CSTNode infix(int minBindingPrecedence = 0)
     {
+        int start = _current;
         CSTNode left = application();
 
         // check if next token is an infix operator
@@ -258,6 +270,7 @@ public class Parser(ExpanderOut input) : Consumer<Token>
 
             CSTNode right = last ? expression() : infix(nextMinBindingPrecedence);
 
+            _start.Push(start);
             left = initNode<InfixApplication>() with
             {
                 OperatorName = (string)op.Literal!,
@@ -302,6 +315,7 @@ public class Parser(ExpanderOut input) : Consumer<Token>
 
     private CSTNode application()
     {
+        int start = _current;
         if (isInfix(Peek(), out _) && startsAtom(Peek(1)))
         {
             errorLogger.AddDiagnostic(Peek().Range, Errors.OperatorMissingLeftOperand);
@@ -309,29 +323,37 @@ public class Parser(ExpanderOut input) : Consumer<Token>
 
         CSTNode f = atom();
 
-        while (startsAtom(Peek()) && !isInfix(Peek(), out _))
+        while (
+            (startsAtom(Peek()) || check(TokenType.Lambda, TokenType.Let))
+            && !isInfix(Peek(), out _)
+        )
         {
+            _start.Push(start);
+            CSTNode arg;
             if (check(TokenType.Lambda, TokenType.Let))
             {
-                f = initNode<Application>() with { Children = [f, expression()] };
+                arg = expression();
+                f = initNode<Application>() with { Children = [f, arg] };
                 break;
             }
-            f = initNode<Application>() with { Children = [f, atom()] };
+            arg = atom();
+            f = initNode<Application>() with { Children = [f, arg] };
         }
         return f;
     }
 
     private Parentheses parens()
     {
+        _start.Push(_current);
         expect(TokenType.LeftParen);
         CSTNode body = parenBody();
         expect(TokenType.RightParen);
         return initNode<Parentheses>() with { Children = [body] };
     }
 
-    // BUG: produces SyntaxError in FacTest
     private CSTNode parenBody()
     {
+        _start.Push(_current);
         if (isInfix(Peek(), out _))
         {
             Token opOnlyRight = Advance();
@@ -339,10 +361,11 @@ public class Parser(ExpanderOut input) : Consumer<Token>
             {
                 return initNode<Identifier>() with { Name = (string)opOnlyRight.Literal! };
             }
+            CSTNode body = expression();
             return initNode<InfixApplicationOnlyRightOperand>() with
             {
                 OperatorName = (string)opOnlyRight.Literal!,
-                Children = [expression()],
+                Children = [body],
             };
         }
 
@@ -361,6 +384,7 @@ public class Parser(ExpanderOut input) : Consumer<Token>
 
         if (Peek().Type == TokenType.RightParen)
         {
+            _start.Pop();
             return left;
         }
 
@@ -375,6 +399,7 @@ public class Parser(ExpanderOut input) : Consumer<Token>
 
     private CSTNode lambda()
     {
+        _start.Push(_current);
         if (!expect(TokenType.Lambda))
         {
             return initNode<SyntaxError>();
@@ -388,15 +413,13 @@ public class Parser(ExpanderOut input) : Consumer<Token>
         {
             return initNode<SyntaxError>();
         }
-        return initNode<Lambda>() with
-        {
-            CapturedVariable = capturedName,
-            Children = [expression()],
-        };
+        CSTNode body = expression();
+        return initNode<Lambda>() with { CapturedVariable = capturedName, Children = [body] };
     }
 
     private CSTNode literal()
     {
+        _start.Push(_current);
         Token t = Advance();
         object? value = t.Literal;
         switch (t.Type)
@@ -485,6 +508,7 @@ public class Parser(ExpanderOut input) : Consumer<Token>
         T ret = Activator.CreateInstance<T>();
         ret.Start = start;
         ret.StartIndex = startIndex;
+        _start.Pop();
         ret.End = end;
         ret.EndIndex = endIndex;
         return ret;

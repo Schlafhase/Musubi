@@ -8,7 +8,7 @@ definition:   infixKW number identifier ":=" expression
 
 infix:        application (operator application)*
 application:  atom atom*
-atom:         identifier | literal | parentheses //
+atom:         identifier | literal | parentheses | lambda | letin //
 parentheses:  "(" paren-body ")"
 paren-body:   operator expression
             | expression operator?
