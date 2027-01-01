@@ -10,18 +10,9 @@ static ParserOut getResult(string source, string filename)
     return c.ScanTokens().Expand().Parse();
 }
 
-const string FacSourceNoIncludes = """
-let
-  infixl 10 * := 0,
-  fac :=
-    rec (\fac.\n. ; rec is the Z fix-point combinator
-      n 1s (\p.n * (fac p))
-    )
-in
-  (fac 5s) | toString<ints>
-""";
-
+string FacSourceNoIncludes = File.ReadAllText("./factorial.mbi");
 ParserOut result = getResult(FacSourceNoIncludes, "factorial.mbi");
 Console.WriteLine(result.CST.GetStringRepresentation(true));
 
 Console.WriteLine(result.CST.ToJson());
+File.WriteAllText("json.json", result.CST.ToJson());

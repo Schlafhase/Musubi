@@ -1,4 +1,6 @@
 using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using Musubi.Compiler.Scanning;
 
 namespace Musubi.Compiler.CST
@@ -81,17 +83,14 @@ namespace Musubi.Compiler.CST
                 sb.AppendLine("],");
             }
 
-            sb.Append(new string(' ', indent));
-            sb.AppendLine($"\"startLine\": \"{Start.Range.Start.Line}\",");
+            JsonSerializerOptions opts = new();
+            opts.Converters.Add(new JsonStringEnumConverter());
 
             sb.Append(new string(' ', indent));
-            sb.AppendLine($"\"startColumn\": \"{Start.Range.Start.Column}\",");
+            sb.AppendLine($"\"start\": {JsonSerializer.Serialize(Start, opts)},");
 
             sb.Append(new string(' ', indent));
-            sb.AppendLine($"\"endLine\": \"{End.Range.End.Line}\",");
-
-            sb.Append(new string(' ', indent));
-            sb.AppendLine($"\"endColumn\": \"{End.Range.End.Column}\"");
+            sb.AppendLine($"\"end\": {JsonSerializer.Serialize(End, opts)},");
 
             indent--;
             sb.Append(new string(' ', indent));

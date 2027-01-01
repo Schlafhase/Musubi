@@ -92,7 +92,11 @@ public sealed class Expander(
             case TokenType.Include:
                 handleInclude(t);
                 break;
-
+            case TokenType.IncludeOnce:
+                _extraLeadingTrivia.AddRange(t.LeadingTrivia);
+                _extraLeadingTrivia.Add(new ExpandedToken(t));
+                _extraLeadingTrivia.AddRange(t.TrailingTrivia);
+                break;
             default:
                 addToken(t);
                 break;
@@ -101,7 +105,10 @@ public sealed class Expander(
 
     private void handleMacroDefinition(Token t)
     {
-        addToken(t);
+        _extraLeadingTrivia.AddRange(t.LeadingTrivia);
+        _extraLeadingTrivia.Add(new ExpandedToken(t));
+        _extraLeadingTrivia.AddRange(t.TrailingTrivia);
+
         if (t.LastOnLine)
         {
             errorLogger.AddDiagnostic(t.Range.End, Errors.NewlineInDirective);
@@ -109,7 +116,10 @@ public sealed class Expander(
         }
 
         Token current = Advance();
-        addToken(current);
+
+        _extraLeadingTrivia.AddRange(current.LeadingTrivia);
+        _extraLeadingTrivia.Add(new ExpandedToken(current));
+        _extraLeadingTrivia.AddRange(current.TrailingTrivia);
 
         if (current.Type != TokenType.Identifier)
         {
@@ -129,7 +139,10 @@ public sealed class Expander(
         {
             current = Advance();
             content.Add(current);
-            addToken(current);
+
+            _extraLeadingTrivia.AddRange(current.LeadingTrivia);
+            _extraLeadingTrivia.Add(new ExpandedToken(current));
+            _extraLeadingTrivia.AddRange(current.TrailingTrivia);
         }
 
         if (
@@ -218,7 +231,8 @@ public sealed class Expander(
 
         string lexeme =
             includeToken.Lexeme
-            + string.Concat(includeToken.TrailingTrivia.Select(tv => tv.ToString())) + filenameToken.Lexeme;
+            + string.Concat(includeToken.TrailingTrivia.Select(tv => tv.ToString()))
+            + filenameToken.Lexeme;
 
         if (moduleContent.Count == 0)
         {
@@ -254,19 +268,12 @@ public sealed class Expander(
             errorLogger
         );
 
-        List<Token> ret =
-        [
-            .. moduleContext
-                .ScanTokens()
-                .Expand(
-                    _fileResolver,
-                    _includedFrom.Add(input.Context.Source.File.FullName),
-                    _alreadyIncluded,
-                    _macros
-                )
-                .Tokens.Where(t => t.Type != TokenType.EOF),
-        ];
-        if (_alreadyIncluded.Contains(fullPath) && ret.Any(t => t.Type == TokenType.IncludeOnce))
+        ScannerOut scan = moduleContext.ScanTokens();
+
+        if (
+            _alreadyIncluded.Contains(fullPath)
+            && scan.Tokens.Any(t => t.Type == TokenType.IncludeOnce)
+        )
         {
             if (_alreadyIncludedInCurrentDoc.Contains(fullPath))
             {
@@ -274,9 +281,21 @@ public sealed class Expander(
             }
             return [];
         }
+
+        List<Token> expanded =
+        [
+            .. scan.Expand(
+                    _fileResolver,
+                    _includedFrom.Add(input.Context.Source.File.FullName),
+                    _alreadyIncluded,
+                    _macros
+                )
+                .Tokens.Where(t => t.Type != TokenType.EOF),
+        ];
+
         _alreadyIncluded.Add(fullPath);
         _alreadyIncludedInCurrentDoc.Add(fullPath);
-        return ret;
+        return expanded;
     }
 
     private void addToken(Token t)
