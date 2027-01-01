@@ -6,8 +6,6 @@ using Musubi.Compiler.Scanning;
 
 namespace Musubi.Compiler.Parsing;
 
-// TODO: add infix operator identifier to children of the node
-
 public readonly struct ParserOut
 {
     public required CSTNode CST { get; init; }
@@ -24,6 +22,9 @@ public static class ExpanderOutParserExtension
     }
 }
 
+/// <summary>
+/// Parses a list of tokens after the expanding pass into a concrete syntax tree (CST)
+/// </summary>
 public class Parser(ExpanderOut input) : Consumer<Token>
 {
     protected override List<Token> Source => input.Tokens;
@@ -62,7 +63,7 @@ public class Parser(ExpanderOut input) : Consumer<Token>
     public ParserOut Parse()
     {
         CSTNode root = document();
-        if (!EndReached())
+        if (!EndReached() || Source[_current].Type is not TokenType.EOF)
         {
             errorLogger.AddDiagnostic(
                 Peek().Range,
@@ -156,7 +157,6 @@ public class Parser(ExpanderOut input) : Consumer<Token>
         }
 
         _start.Push(_current - 1);
-        Token let = Previous();
         Keyword letKeyword = initNode<Keyword>();
 
         List<CSTNode> definitions = [];
@@ -169,12 +169,21 @@ public class Parser(ExpanderOut input) : Consumer<Token>
             _start.Push(_current);
             expect(TokenType.ListSeparator, TokenType.In);
             punctuation.Add(initNode<Keyword>());
+
+            if (check(TokenType.In))
+            {
+                Advance();
+                // genuinely what the flip is this spagehtti code 😭
+                goto inNotInPunctuation;
+            }
         }
 
         if (punctuation.Count > 0)
         {
             punctuation.RemoveAt(punctuation.Count - 1);
         }
+
+        inNotInPunctuation:
 
         if (Previous().Type != TokenType.In)
         {
@@ -196,7 +205,7 @@ public class Parser(ExpanderOut input) : Consumer<Token>
         Definitions definitionsNode = initNode<Definitions>() with
         {
             DefinitionNodes = definitions,
-            PunctuationNodes = punctuation
+            PunctuationNodes = punctuation,
         };
         // remove the `in` Keyword
         definitionsNode.End = Source[_current - 2];
@@ -281,7 +290,12 @@ public class Parser(ExpanderOut input) : Consumer<Token>
         Identifier identifierToken = initNode<Identifier>() with { Name = name };
 
         _start.Push(_current);
-        expect(TokenType.Definition);
+        if (!expect(TokenType.Definition))
+        {
+            _start.Pop();
+            skipToSafe();
+            return initNode<SyntaxError>();
+        }
         Keyword definitionToken = initNode<Keyword>();
 
         // if no `:=` is found, try parsing the body anyways

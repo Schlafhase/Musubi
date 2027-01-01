@@ -1,0 +1,494 @@
+{
+ "type": "Document",
+ "children": [
+  {
+   "type": "LetIn",
+   "children": [
+    {
+     "type": "Keyword",
+     "start": {"Type":"Let","Lexeme":"let","Literal":null,"LeadingTrivia":[{"Type":"ExpandedToken"},{"Type":"Newline"},{"Type":"BeginInclude"},{"Type":"ExpandedToken"},{"Type":"Newline"},{"Type":"BeginInclude"}],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":1,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":1,"Column":4},"Length":3},"IncludedAt":null,"Index":0,"LastOnLine":true},
+     "end": {"Type":"Let","Lexeme":"let","Literal":null,"LeadingTrivia":[{"Type":"ExpandedToken"},{"Type":"Newline"},{"Type":"BeginInclude"},{"Type":"ExpandedToken"},{"Type":"Newline"},{"Type":"BeginInclude"}],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":1,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":1,"Column":4},"Length":3},"IncludedAt":null,"Index":0,"LastOnLine":true},
+    },
+    {
+     "type": "Definitions",
+     "children": [
+      {
+       "type": "Definition",
+       "data": "a",
+       "children": [
+        {
+         "type": "Identifier",
+         "data": "a",
+         "start": {"Type":"Identifier","Lexeme":"a","Literal":"a","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":2,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":2,"Column":2},"Length":1},"IncludedAt":null,"Index":1,"LastOnLine":false},
+         "end": {"Type":"Identifier","Lexeme":"a","Literal":"a","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":2,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":2,"Column":2},"Length":1},"IncludedAt":null,"Index":1,"LastOnLine":false},
+        },
+        {
+         "type": "Keyword",
+         "start": {"Type":"Definition","Lexeme":":=","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":2,"Column":3},"End":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":2,"Column":5},"Length":2},"IncludedAt":null,"Index":2,"LastOnLine":false},
+         "end": {"Type":"Definition","Lexeme":":=","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":2,"Column":3},"End":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":2,"Column":5},"Length":2},"IncludedAt":null,"Index":2,"LastOnLine":false},
+        },
+        {
+         "type": "NumberLiteral",
+         "data": "1",
+         "start": {"Type":"Number","Lexeme":"1","Literal":1,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"},{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":2,"Column":6},"End":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":2,"Column":7},"Length":1},"IncludedAt":null,"Index":3,"LastOnLine":true},
+         "end": {"Type":"Number","Lexeme":"1","Literal":1,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"},{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":2,"Column":6},"End":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":2,"Column":7},"Length":1},"IncludedAt":null,"Index":3,"LastOnLine":true},
+        }
+       ],
+       "start": {"Type":"Identifier","Lexeme":"a","Literal":"a","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":2,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":2,"Column":2},"Length":1},"IncludedAt":null,"Index":1,"LastOnLine":false},
+       "end": {"Type":"Number","Lexeme":"1","Literal":1,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"},{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":2,"Column":6},"End":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":2,"Column":7},"Length":1},"IncludedAt":null,"Index":3,"LastOnLine":true},
+      }
+     ],
+     "start": {"Type":"Identifier","Lexeme":"a","Literal":"a","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":2,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":2,"Column":2},"Length":1},"IncludedAt":null,"Index":1,"LastOnLine":false},
+     "end": {"Type":"Number","Lexeme":"1","Literal":1,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"},{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":2,"Column":6},"End":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":2,"Column":7},"Length":1},"IncludedAt":null,"Index":3,"LastOnLine":true},
+    },
+    {
+     "type": "Keyword",
+     "start": {"Type":"In","Lexeme":"in","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":3,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":3,"Column":3},"Length":2},"IncludedAt":null,"Index":4,"LastOnLine":true},
+     "end": {"Type":"In","Lexeme":"in","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":3,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":3,"Column":3},"Length":2},"IncludedAt":null,"Index":4,"LastOnLine":true},
+    },
+    {
+     "type": "LetIn",
+     "children": [
+      {
+       "type": "Keyword",
+       "start": {"Type":"Let","Lexeme":"let","Literal":null,"LeadingTrivia":[{"Type":"EndInclude"},{"Type":"Newline"},{"Type":"BeginInclude"}],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":1,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":1,"Column":4},"Length":3},"IncludedAt":null,"Index":5,"LastOnLine":true},
+       "end": {"Type":"Let","Lexeme":"let","Literal":null,"LeadingTrivia":[{"Type":"EndInclude"},{"Type":"Newline"},{"Type":"BeginInclude"}],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":1,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":1,"Column":4},"Length":3},"IncludedAt":null,"Index":5,"LastOnLine":true},
+      },
+      {
+       "type": "Definitions",
+       "children": [
+        {
+         "type": "Definition",
+         "data": "a",
+         "children": [
+          {
+           "type": "Identifier",
+           "data": "a",
+           "start": {"Type":"Identifier","Lexeme":"a","Literal":"a","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":2,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":2,"Column":2},"Length":1},"IncludedAt":null,"Index":6,"LastOnLine":false},
+           "end": {"Type":"Identifier","Lexeme":"a","Literal":"a","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":2,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":2,"Column":2},"Length":1},"IncludedAt":null,"Index":6,"LastOnLine":false},
+          },
+          {
+           "type": "Keyword",
+           "start": {"Type":"Definition","Lexeme":":=","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":2,"Column":3},"End":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":2,"Column":5},"Length":2},"IncludedAt":null,"Index":7,"LastOnLine":false},
+           "end": {"Type":"Definition","Lexeme":":=","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":2,"Column":3},"End":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":2,"Column":5},"Length":2},"IncludedAt":null,"Index":7,"LastOnLine":false},
+          },
+          {
+           "type": "NumberLiteral",
+           "data": "1",
+           "start": {"Type":"Number","Lexeme":"1","Literal":1,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"},{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":2,"Column":6},"End":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":2,"Column":7},"Length":1},"IncludedAt":null,"Index":8,"LastOnLine":true},
+           "end": {"Type":"Number","Lexeme":"1","Literal":1,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"},{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":2,"Column":6},"End":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":2,"Column":7},"Length":1},"IncludedAt":null,"Index":8,"LastOnLine":true},
+          }
+         ],
+         "start": {"Type":"Identifier","Lexeme":"a","Literal":"a","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":2,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":2,"Column":2},"Length":1},"IncludedAt":null,"Index":6,"LastOnLine":false},
+         "end": {"Type":"Number","Lexeme":"1","Literal":1,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"},{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":2,"Column":6},"End":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":2,"Column":7},"Length":1},"IncludedAt":null,"Index":8,"LastOnLine":true},
+        }
+       ],
+       "start": {"Type":"Identifier","Lexeme":"a","Literal":"a","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":2,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":2,"Column":2},"Length":1},"IncludedAt":null,"Index":6,"LastOnLine":false},
+       "end": {"Type":"Number","Lexeme":"1","Literal":1,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"},{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":2,"Column":6},"End":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":2,"Column":7},"Length":1},"IncludedAt":null,"Index":8,"LastOnLine":true},
+      },
+      {
+       "type": "Keyword",
+       "start": {"Type":"In","Lexeme":"in","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":3,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":3,"Column":3},"Length":2},"IncludedAt":null,"Index":9,"LastOnLine":true},
+       "end": {"Type":"In","Lexeme":"in","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":3,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":3,"Column":3},"Length":2},"IncludedAt":null,"Index":9,"LastOnLine":true},
+      },
+      {
+       "type": "LetIn",
+       "children": [
+        {
+         "type": "Keyword",
+         "start": {"Type":"Let","Lexeme":"let","Literal":null,"LeadingTrivia":[{"Type":"EndInclude"},{"Type":"Newline"},{"Type":"BeginInclude"}],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":1,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":1,"Column":4},"Length":3},"IncludedAt":null,"Index":10,"LastOnLine":true},
+         "end": {"Type":"Let","Lexeme":"let","Literal":null,"LeadingTrivia":[{"Type":"EndInclude"},{"Type":"Newline"},{"Type":"BeginInclude"}],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":1,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":1,"Column":4},"Length":3},"IncludedAt":null,"Index":10,"LastOnLine":true},
+        },
+        {
+         "type": "Definitions",
+         "children": [
+          {
+           "type": "Definition",
+           "data": "a",
+           "children": [
+            {
+             "type": "Identifier",
+             "data": "a",
+             "start": {"Type":"Identifier","Lexeme":"a","Literal":"a","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":2,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":2,"Column":2},"Length":1},"IncludedAt":null,"Index":11,"LastOnLine":false},
+             "end": {"Type":"Identifier","Lexeme":"a","Literal":"a","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":2,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":2,"Column":2},"Length":1},"IncludedAt":null,"Index":11,"LastOnLine":false},
+            },
+            {
+             "type": "Keyword",
+             "start": {"Type":"Definition","Lexeme":":=","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":2,"Column":3},"End":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":2,"Column":5},"Length":2},"IncludedAt":null,"Index":12,"LastOnLine":false},
+             "end": {"Type":"Definition","Lexeme":":=","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":2,"Column":3},"End":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":2,"Column":5},"Length":2},"IncludedAt":null,"Index":12,"LastOnLine":false},
+            },
+            {
+             "type": "NumberLiteral",
+             "data": "1",
+             "start": {"Type":"Number","Lexeme":"1","Literal":1,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"},{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":2,"Column":6},"End":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":2,"Column":7},"Length":1},"IncludedAt":null,"Index":13,"LastOnLine":true},
+             "end": {"Type":"Number","Lexeme":"1","Literal":1,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"},{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":2,"Column":6},"End":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":2,"Column":7},"Length":1},"IncludedAt":null,"Index":13,"LastOnLine":true},
+            }
+           ],
+           "start": {"Type":"Identifier","Lexeme":"a","Literal":"a","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":2,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":2,"Column":2},"Length":1},"IncludedAt":null,"Index":11,"LastOnLine":false},
+           "end": {"Type":"Number","Lexeme":"1","Literal":1,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"},{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":2,"Column":6},"End":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":2,"Column":7},"Length":1},"IncludedAt":null,"Index":13,"LastOnLine":true},
+          }
+         ],
+         "start": {"Type":"Identifier","Lexeme":"a","Literal":"a","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":2,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":2,"Column":2},"Length":1},"IncludedAt":null,"Index":11,"LastOnLine":false},
+         "end": {"Type":"Number","Lexeme":"1","Literal":1,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"},{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":2,"Column":6},"End":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":2,"Column":7},"Length":1},"IncludedAt":null,"Index":13,"LastOnLine":true},
+        },
+        {
+         "type": "Keyword",
+         "start": {"Type":"In","Lexeme":"in","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":3,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":3,"Column":3},"Length":2},"IncludedAt":null,"Index":14,"LastOnLine":true},
+         "end": {"Type":"In","Lexeme":"in","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":3,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":3,"Column":3},"Length":2},"IncludedAt":null,"Index":14,"LastOnLine":true},
+        },
+        {
+         "type": "Application",
+         "children": [
+          {
+           "type": "Application",
+           "children": [
+            {
+             "type": "Application",
+             "children": [
+              {
+               "type": "Application",
+               "children": [
+                {
+                 "type": "NumberLiteral",
+                 "data": "5",
+                 "start": {"Type":"ChurchNumber","Lexeme":"5c","Literal":5,"LeadingTrivia":[{"Type":"EndInclude"},{"Type":"Newline"},{"Type":"EndInclude"},{"Type":"Newline"},{"Type":"ExpandedToken"},{"Type":"Whitespace"},{"Type":"ExpandedToken"},{"Type":"Whitespace"},{"Type":"ExpandedToken"},{"Type":"Newline"}],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":1},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":3},"Length":2},"IncludedAt":null,"Index":15,"LastOnLine":false},
+                 "end": {"Type":"ChurchNumber","Lexeme":"5c","Literal":5,"LeadingTrivia":[{"Type":"EndInclude"},{"Type":"Newline"},{"Type":"EndInclude"},{"Type":"Newline"},{"Type":"ExpandedToken"},{"Type":"Whitespace"},{"Type":"ExpandedToken"},{"Type":"Whitespace"},{"Type":"ExpandedToken"},{"Type":"Newline"}],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":1},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":3},"Length":2},"IncludedAt":null,"Index":15,"LastOnLine":false},
+                },
+                {
+                 "type": "Parentheses",
+                 "children": [
+                  {
+                   "type": "Keyword",
+                   "start": {"Type":"LeftParen","Lexeme":"(","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":4},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":5},"Length":1},"IncludedAt":null,"Index":16,"LastOnLine":false},
+                   "end": {"Type":"LeftParen","Lexeme":"(","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":4},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":5},"Length":1},"IncludedAt":null,"Index":16,"LastOnLine":false},
+                  },
+                  {
+                   "type": "Application",
+                   "children": [
+                    {
+                     "type": "Identifier",
+                     "data": "+",
+                     "start": {"Type":"Identifier","Lexeme":"\u002B","Literal":"\u002B","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":5},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":6},"Length":1},"IncludedAt":null,"Index":17,"LastOnLine":false},
+                     "end": {"Type":"Identifier","Lexeme":"\u002B","Literal":"\u002B","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":5},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":6},"Length":1},"IncludedAt":null,"Index":17,"LastOnLine":false},
+                    },
+                    {
+                     "type": "NumberLiteral",
+                     "data": "10",
+                     "start": {"Type":"Number","Lexeme":"10","Literal":10,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":7},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":9},"Length":2},"IncludedAt":null,"Index":18,"LastOnLine":false},
+                     "end": {"Type":"Number","Lexeme":"10","Literal":10,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":7},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":9},"Length":2},"IncludedAt":null,"Index":18,"LastOnLine":false},
+                    }
+                   ],
+                   "start": {"Type":"Identifier","Lexeme":"\u002B","Literal":"\u002B","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":5},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":6},"Length":1},"IncludedAt":null,"Index":17,"LastOnLine":false},
+                   "end": {"Type":"Number","Lexeme":"10","Literal":10,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":7},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":9},"Length":2},"IncludedAt":null,"Index":18,"LastOnLine":false},
+                  },
+                  {
+                   "type": "Keyword",
+                   "start": {"Type":"RightParen","Lexeme":")","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":9},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":10},"Length":1},"IncludedAt":null,"Index":19,"LastOnLine":false},
+                   "end": {"Type":"RightParen","Lexeme":")","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":9},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":10},"Length":1},"IncludedAt":null,"Index":19,"LastOnLine":false},
+                  }
+                 ],
+                 "start": {"Type":"LeftParen","Lexeme":"(","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":4},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":5},"Length":1},"IncludedAt":null,"Index":16,"LastOnLine":false},
+                 "end": {"Type":"RightParen","Lexeme":")","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":9},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":10},"Length":1},"IncludedAt":null,"Index":19,"LastOnLine":false},
+                }
+               ],
+               "start": {"Type":"ChurchNumber","Lexeme":"5c","Literal":5,"LeadingTrivia":[{"Type":"EndInclude"},{"Type":"Newline"},{"Type":"EndInclude"},{"Type":"Newline"},{"Type":"ExpandedToken"},{"Type":"Whitespace"},{"Type":"ExpandedToken"},{"Type":"Whitespace"},{"Type":"ExpandedToken"},{"Type":"Newline"}],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":1},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":3},"Length":2},"IncludedAt":null,"Index":15,"LastOnLine":false},
+               "end": {"Type":"RightParen","Lexeme":")","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":9},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":10},"Length":1},"IncludedAt":null,"Index":19,"LastOnLine":false},
+              },
+              {
+               "type": "NumberLiteral",
+               "data": "1",
+               "start": {"Type":"Number","Lexeme":"1","Literal":1,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":11},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":12},"Length":1},"IncludedAt":null,"Index":20,"LastOnLine":false},
+               "end": {"Type":"Number","Lexeme":"1","Literal":1,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":11},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":12},"Length":1},"IncludedAt":null,"Index":20,"LastOnLine":false},
+              }
+             ],
+             "start": {"Type":"ChurchNumber","Lexeme":"5c","Literal":5,"LeadingTrivia":[{"Type":"EndInclude"},{"Type":"Newline"},{"Type":"EndInclude"},{"Type":"Newline"},{"Type":"ExpandedToken"},{"Type":"Whitespace"},{"Type":"ExpandedToken"},{"Type":"Whitespace"},{"Type":"ExpandedToken"},{"Type":"Newline"}],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":1},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":3},"Length":2},"IncludedAt":null,"Index":15,"LastOnLine":false},
+             "end": {"Type":"Number","Lexeme":"1","Literal":1,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":11},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":12},"Length":1},"IncludedAt":null,"Index":20,"LastOnLine":false},
+            },
+            {
+             "type": "Identifier",
+             "data": "|",
+             "start": {"Type":"Identifier","Lexeme":"|","Literal":"|","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":13},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":14},"Length":1},"IncludedAt":null,"Index":21,"LastOnLine":false},
+             "end": {"Type":"Identifier","Lexeme":"|","Literal":"|","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":13},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":14},"Length":1},"IncludedAt":null,"Index":21,"LastOnLine":false},
+            }
+           ],
+           "start": {"Type":"ChurchNumber","Lexeme":"5c","Literal":5,"LeadingTrivia":[{"Type":"EndInclude"},{"Type":"Newline"},{"Type":"EndInclude"},{"Type":"Newline"},{"Type":"ExpandedToken"},{"Type":"Whitespace"},{"Type":"ExpandedToken"},{"Type":"Whitespace"},{"Type":"ExpandedToken"},{"Type":"Newline"}],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":1},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":3},"Length":2},"IncludedAt":null,"Index":15,"LastOnLine":false},
+           "end": {"Type":"Identifier","Lexeme":"|","Literal":"|","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":13},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":14},"Length":1},"IncludedAt":null,"Index":21,"LastOnLine":false},
+          },
+          {
+           "type": "LetIn",
+           "children": [
+            {
+             "type": "Keyword",
+             "start": {"Type":"Let","Lexeme":"let","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":15},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":18},"Length":3},"IncludedAt":null,"Index":22,"LastOnLine":false},
+             "end": {"Type":"Let","Lexeme":"let","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":15},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":18},"Length":3},"IncludedAt":null,"Index":22,"LastOnLine":false},
+            },
+            {
+             "type": "Definitions",
+             "children": [
+              {
+               "type": "Definition",
+               "data": "x",
+               "children": [
+                {
+                 "type": "Identifier",
+                 "data": "x",
+                 "start": {"Type":"Identifier","Lexeme":"x","Literal":"x","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":19},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":20},"Length":1},"IncludedAt":null,"Index":23,"LastOnLine":false},
+                 "end": {"Type":"Identifier","Lexeme":"x","Literal":"x","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":19},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":20},"Length":1},"IncludedAt":null,"Index":23,"LastOnLine":false},
+                },
+                {
+                 "type": "Keyword",
+                 "start": {"Type":"Definition","Lexeme":":=","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":21},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":23},"Length":2},"IncludedAt":null,"Index":24,"LastOnLine":false},
+                 "end": {"Type":"Definition","Lexeme":":=","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":21},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":23},"Length":2},"IncludedAt":null,"Index":24,"LastOnLine":false},
+                },
+                {
+                 "type": "NumberLiteral",
+                 "data": "10",
+                 "start": {"Type":"Number","Lexeme":"10","Literal":10,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":24},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":26},"Length":2},"IncludedAt":null,"Index":25,"LastOnLine":false},
+                 "end": {"Type":"Number","Lexeme":"10","Literal":10,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":24},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":26},"Length":2},"IncludedAt":null,"Index":25,"LastOnLine":false},
+                }
+               ],
+               "start": {"Type":"Identifier","Lexeme":"x","Literal":"x","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":19},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":20},"Length":1},"IncludedAt":null,"Index":23,"LastOnLine":false},
+               "end": {"Type":"Number","Lexeme":"10","Literal":10,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":24},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":26},"Length":2},"IncludedAt":null,"Index":25,"LastOnLine":false},
+              },
+              {
+               "type": "Keyword",
+               "start": {"Type":"ListSeparator","Lexeme":",","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":26},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":27},"Length":1},"IncludedAt":null,"Index":26,"LastOnLine":false},
+               "end": {"Type":"ListSeparator","Lexeme":",","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":26},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":27},"Length":1},"IncludedAt":null,"Index":26,"LastOnLine":false},
+              },
+              {
+               "type": "Definition",
+               "data": "y",
+               "children": [
+                {
+                 "type": "Identifier",
+                 "data": "y",
+                 "start": {"Type":"Identifier","Lexeme":"y","Literal":"y","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":28},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":29},"Length":1},"IncludedAt":null,"Index":27,"LastOnLine":false},
+                 "end": {"Type":"Identifier","Lexeme":"y","Literal":"y","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":28},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":29},"Length":1},"IncludedAt":null,"Index":27,"LastOnLine":false},
+                },
+                {
+                 "type": "Keyword",
+                 "start": {"Type":"Definition","Lexeme":":=","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":30},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":32},"Length":2},"IncludedAt":null,"Index":28,"LastOnLine":false},
+                 "end": {"Type":"Definition","Lexeme":":=","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":30},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":32},"Length":2},"IncludedAt":null,"Index":28,"LastOnLine":false},
+                },
+                {
+                 "type": "NumberLiteral",
+                 "data": "20",
+                 "start": {"Type":"ScottNumber","Lexeme":"20s","Literal":20,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":33},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":36},"Length":3},"IncludedAt":null,"Index":29,"LastOnLine":false},
+                 "end": {"Type":"ScottNumber","Lexeme":"20s","Literal":20,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":33},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":36},"Length":3},"IncludedAt":null,"Index":29,"LastOnLine":false},
+                }
+               ],
+               "start": {"Type":"Identifier","Lexeme":"y","Literal":"y","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":28},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":29},"Length":1},"IncludedAt":null,"Index":27,"LastOnLine":false},
+               "end": {"Type":"ScottNumber","Lexeme":"20s","Literal":20,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":33},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":36},"Length":3},"IncludedAt":null,"Index":29,"LastOnLine":false},
+              }
+             ],
+             "start": {"Type":"Identifier","Lexeme":"x","Literal":"x","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":19},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":20},"Length":1},"IncludedAt":null,"Index":23,"LastOnLine":false},
+             "end": {"Type":"ScottNumber","Lexeme":"20s","Literal":20,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":33},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":36},"Length":3},"IncludedAt":null,"Index":29,"LastOnLine":false},
+            },
+            {
+             "type": "Keyword",
+             "start": {"Type":"In","Lexeme":"in","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":37},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":39},"Length":2},"IncludedAt":null,"Index":30,"LastOnLine":false},
+             "end": {"Type":"In","Lexeme":"in","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":37},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":39},"Length":2},"IncludedAt":null,"Index":30,"LastOnLine":false},
+            },
+            {
+             "type": "Application",
+             "children": [
+              {
+               "type": "Application",
+               "children": [
+                {
+                 "type": "Application",
+                 "children": [
+                  {
+                   "type": "Application",
+                   "children": [
+                    {
+                     "type": "Application",
+                     "children": [
+                      {
+                       "type": "Application",
+                       "children": [
+                        {
+                         "type": "Application",
+                         "children": [
+                          {
+                           "type": "Application",
+                           "children": [
+                            {
+                             "type": "Application",
+                             "children": [
+                              {
+                               "type": "Application",
+                               "children": [
+                                {
+                                 "type": "Application",
+                                 "children": [
+                                  {
+                                   "type": "Parentheses",
+                                   "children": [
+                                    {
+                                     "type": "Keyword",
+                                     "start": {"Type":"LeftParen","Lexeme":"(","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":40},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":41},"Length":1},"IncludedAt":null,"Index":31,"LastOnLine":false},
+                                     "end": {"Type":"LeftParen","Lexeme":"(","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":40},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":41},"Length":1},"IncludedAt":null,"Index":31,"LastOnLine":false},
+                                    },
+                                    {
+                                     "type": "Application",
+                                     "children": [
+                                      {
+                                       "type": "NumberLiteral",
+                                       "data": "3",
+                                       "start": {"Type":"Number","Lexeme":"3","Literal":3,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":41},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":42},"Length":1},"IncludedAt":null,"Index":32,"LastOnLine":false},
+                                       "end": {"Type":"Number","Lexeme":"3","Literal":3,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":41},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":42},"Length":1},"IncludedAt":null,"Index":32,"LastOnLine":false},
+                                      },
+                                      {
+                                       "type": "Identifier",
+                                       "data": "*",
+                                       "start": {"Type":"Identifier","Lexeme":"*","Literal":"*","LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":43},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":44},"Length":1},"IncludedAt":null,"Index":33,"LastOnLine":false},
+                                       "end": {"Type":"Identifier","Lexeme":"*","Literal":"*","LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":43},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":44},"Length":1},"IncludedAt":null,"Index":33,"LastOnLine":false},
+                                      }
+                                     ],
+                                     "start": {"Type":"Number","Lexeme":"3","Literal":3,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":41},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":42},"Length":1},"IncludedAt":null,"Index":32,"LastOnLine":false},
+                                     "end": {"Type":"Identifier","Lexeme":"*","Literal":"*","LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":43},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":44},"Length":1},"IncludedAt":null,"Index":33,"LastOnLine":false},
+                                    },
+                                    {
+                                     "type": "Keyword",
+                                     "start": {"Type":"RightParen","Lexeme":")","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":44},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":45},"Length":1},"IncludedAt":null,"Index":34,"LastOnLine":false},
+                                     "end": {"Type":"RightParen","Lexeme":")","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":44},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":45},"Length":1},"IncludedAt":null,"Index":34,"LastOnLine":false},
+                                    }
+                                   ],
+                                   "start": {"Type":"LeftParen","Lexeme":"(","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":40},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":41},"Length":1},"IncludedAt":null,"Index":31,"LastOnLine":false},
+                                   "end": {"Type":"RightParen","Lexeme":")","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":44},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":45},"Length":1},"IncludedAt":null,"Index":34,"LastOnLine":false},
+                                  },
+                                  {
+                                   "type": "Identifier",
+                                   "data": "something",
+                                   "start": {"Type":"Identifier","Lexeme":"something","Literal":"something","LeadingTrivia":[{"Type":"BeginMacro"}],"TrailingTrivia":[{"Type":"EndMacro"},{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":46},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":50},"Length":4},"IncludedAt":null,"Index":35,"LastOnLine":false},
+                                   "end": {"Type":"Identifier","Lexeme":"something","Literal":"something","LeadingTrivia":[{"Type":"BeginMacro"}],"TrailingTrivia":[{"Type":"EndMacro"},{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":46},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":50},"Length":4},"IncludedAt":null,"Index":35,"LastOnLine":false},
+                                  }
+                                 ],
+                                 "start": {"Type":"LeftParen","Lexeme":"(","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":40},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":41},"Length":1},"IncludedAt":null,"Index":31,"LastOnLine":false},
+                                 "end": {"Type":"Identifier","Lexeme":"something","Literal":"something","LeadingTrivia":[{"Type":"BeginMacro"}],"TrailingTrivia":[{"Type":"EndMacro"},{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":46},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":50},"Length":4},"IncludedAt":null,"Index":35,"LastOnLine":false},
+                                },
+                                {
+                                 "type": "CharLiteral",
+                                 "data": "c",
+                                 "start": {"Type":"Char","Lexeme":"\u0027c\u0027","Literal":"c","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":51},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":54},"Length":3},"IncludedAt":null,"Index":36,"LastOnLine":false},
+                                 "end": {"Type":"Char","Lexeme":"\u0027c\u0027","Literal":"c","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":51},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":54},"Length":3},"IncludedAt":null,"Index":36,"LastOnLine":false},
+                                }
+                               ],
+                               "start": {"Type":"LeftParen","Lexeme":"(","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":40},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":41},"Length":1},"IncludedAt":null,"Index":31,"LastOnLine":false},
+                               "end": {"Type":"Char","Lexeme":"\u0027c\u0027","Literal":"c","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":51},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":54},"Length":3},"IncludedAt":null,"Index":36,"LastOnLine":false},
+                              },
+                              {
+                               "type": "StringLiteral",
+                               "data": "hello world",
+                               "start": {"Type":"String","Lexeme":"\u0022hello world\u0022","Literal":"hello world","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":55},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":68},"Length":13},"IncludedAt":null,"Index":37,"LastOnLine":false},
+                               "end": {"Type":"String","Lexeme":"\u0022hello world\u0022","Literal":"hello world","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":55},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":68},"Length":13},"IncludedAt":null,"Index":37,"LastOnLine":false},
+                              }
+                             ],
+                             "start": {"Type":"LeftParen","Lexeme":"(","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":40},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":41},"Length":1},"IncludedAt":null,"Index":31,"LastOnLine":false},
+                             "end": {"Type":"String","Lexeme":"\u0022hello world\u0022","Literal":"hello world","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":55},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":68},"Length":13},"IncludedAt":null,"Index":37,"LastOnLine":false},
+                            },
+                            {
+                             "type": "Identifier",
+                             "data": "[]",
+                             "start": {"Type":"Identifier","Lexeme":"[]","Literal":"[]","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":69},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":71},"Length":2},"IncludedAt":null,"Index":38,"LastOnLine":false},
+                             "end": {"Type":"Identifier","Lexeme":"[]","Literal":"[]","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":69},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":71},"Length":2},"IncludedAt":null,"Index":38,"LastOnLine":false},
+                            }
+                           ],
+                           "start": {"Type":"LeftParen","Lexeme":"(","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":40},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":41},"Length":1},"IncludedAt":null,"Index":31,"LastOnLine":false},
+                           "end": {"Type":"Identifier","Lexeme":"[]","Literal":"[]","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":69},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":71},"Length":2},"IncludedAt":null,"Index":38,"LastOnLine":false},
+                          },
+                          {
+                           "type": "Identifier",
+                           "data": "[",
+                           "start": {"Type":"Identifier","Lexeme":"[","Literal":"[","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":72},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":73},"Length":1},"IncludedAt":null,"Index":39,"LastOnLine":false},
+                           "end": {"Type":"Identifier","Lexeme":"[","Literal":"[","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":72},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":73},"Length":1},"IncludedAt":null,"Index":39,"LastOnLine":false},
+                          }
+                         ],
+                         "start": {"Type":"LeftParen","Lexeme":"(","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":40},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":41},"Length":1},"IncludedAt":null,"Index":31,"LastOnLine":false},
+                         "end": {"Type":"Identifier","Lexeme":"[","Literal":"[","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":72},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":73},"Length":1},"IncludedAt":null,"Index":39,"LastOnLine":false},
+                        },
+                        {
+                         "type": "NumberLiteral",
+                         "data": "1",
+                         "start": {"Type":"Number","Lexeme":"1","Literal":1,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":74},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":75},"Length":1},"IncludedAt":null,"Index":40,"LastOnLine":false},
+                         "end": {"Type":"Number","Lexeme":"1","Literal":1,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":74},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":75},"Length":1},"IncludedAt":null,"Index":40,"LastOnLine":false},
+                        }
+                       ],
+                       "start": {"Type":"LeftParen","Lexeme":"(","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":40},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":41},"Length":1},"IncludedAt":null,"Index":31,"LastOnLine":false},
+                       "end": {"Type":"Number","Lexeme":"1","Literal":1,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":74},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":75},"Length":1},"IncludedAt":null,"Index":40,"LastOnLine":false},
+                      },
+                      {
+                       "type": "Identifier",
+                       "data": ":",
+                       "start": {"Type":"Identifier","Lexeme":":","Literal":":","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":76},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":77},"Length":1},"IncludedAt":null,"Index":41,"LastOnLine":false},
+                       "end": {"Type":"Identifier","Lexeme":":","Literal":":","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":76},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":77},"Length":1},"IncludedAt":null,"Index":41,"LastOnLine":false},
+                      }
+                     ],
+                     "start": {"Type":"LeftParen","Lexeme":"(","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":40},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":41},"Length":1},"IncludedAt":null,"Index":31,"LastOnLine":false},
+                     "end": {"Type":"Identifier","Lexeme":":","Literal":":","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":76},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":77},"Length":1},"IncludedAt":null,"Index":41,"LastOnLine":false},
+                    },
+                    {
+                     "type": "NumberLiteral",
+                     "data": "2",
+                     "start": {"Type":"Number","Lexeme":"2","Literal":2,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":78},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":79},"Length":1},"IncludedAt":null,"Index":42,"LastOnLine":false},
+                     "end": {"Type":"Number","Lexeme":"2","Literal":2,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":78},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":79},"Length":1},"IncludedAt":null,"Index":42,"LastOnLine":false},
+                    }
+                   ],
+                   "start": {"Type":"LeftParen","Lexeme":"(","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":40},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":41},"Length":1},"IncludedAt":null,"Index":31,"LastOnLine":false},
+                   "end": {"Type":"Number","Lexeme":"2","Literal":2,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":78},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":79},"Length":1},"IncludedAt":null,"Index":42,"LastOnLine":false},
+                  },
+                  {
+                   "type": "Identifier",
+                   "data": ":",
+                   "start": {"Type":"Identifier","Lexeme":":","Literal":":","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":80},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":81},"Length":1},"IncludedAt":null,"Index":43,"LastOnLine":false},
+                   "end": {"Type":"Identifier","Lexeme":":","Literal":":","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":80},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":81},"Length":1},"IncludedAt":null,"Index":43,"LastOnLine":false},
+                  }
+                 ],
+                 "start": {"Type":"LeftParen","Lexeme":"(","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":40},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":41},"Length":1},"IncludedAt":null,"Index":31,"LastOnLine":false},
+                 "end": {"Type":"Identifier","Lexeme":":","Literal":":","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":80},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":81},"Length":1},"IncludedAt":null,"Index":43,"LastOnLine":false},
+                },
+                {
+                 "type": "NumberLiteral",
+                 "data": "3",
+                 "start": {"Type":"Number","Lexeme":"3","Literal":3,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":82},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":83},"Length":1},"IncludedAt":null,"Index":44,"LastOnLine":false},
+                 "end": {"Type":"Number","Lexeme":"3","Literal":3,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":82},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":83},"Length":1},"IncludedAt":null,"Index":44,"LastOnLine":false},
+                }
+               ],
+               "start": {"Type":"LeftParen","Lexeme":"(","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":40},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":41},"Length":1},"IncludedAt":null,"Index":31,"LastOnLine":false},
+               "end": {"Type":"Number","Lexeme":"3","Literal":3,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":82},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":83},"Length":1},"IncludedAt":null,"Index":44,"LastOnLine":false},
+              },
+              {
+               "type": "Identifier",
+               "data": "]",
+               "start": {"Type":"Identifier","Lexeme":"]","Literal":"]","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":84},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":85},"Length":1},"IncludedAt":null,"Index":45,"LastOnLine":true},
+               "end": {"Type":"Identifier","Lexeme":"]","Literal":"]","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":84},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":85},"Length":1},"IncludedAt":null,"Index":45,"LastOnLine":true},
+              }
+             ],
+             "start": {"Type":"LeftParen","Lexeme":"(","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":40},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":41},"Length":1},"IncludedAt":null,"Index":31,"LastOnLine":false},
+             "end": {"Type":"Identifier","Lexeme":"]","Literal":"]","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":84},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":85},"Length":1},"IncludedAt":null,"Index":45,"LastOnLine":true},
+            }
+           ],
+           "start": {"Type":"Let","Lexeme":"let","Literal":null,"LeadingTrivia":[],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":15},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":18},"Length":3},"IncludedAt":null,"Index":22,"LastOnLine":false},
+           "end": {"Type":"Identifier","Lexeme":"]","Literal":"]","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":84},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":85},"Length":1},"IncludedAt":null,"Index":45,"LastOnLine":true},
+          }
+         ],
+         "start": {"Type":"ChurchNumber","Lexeme":"5c","Literal":5,"LeadingTrivia":[{"Type":"EndInclude"},{"Type":"Newline"},{"Type":"EndInclude"},{"Type":"Newline"},{"Type":"ExpandedToken"},{"Type":"Whitespace"},{"Type":"ExpandedToken"},{"Type":"Whitespace"},{"Type":"ExpandedToken"},{"Type":"Newline"}],"TrailingTrivia":[{"Type":"Whitespace"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":1},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":3},"Length":2},"IncludedAt":null,"Index":15,"LastOnLine":false},
+         "end": {"Type":"Identifier","Lexeme":"]","Literal":"]","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":84},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":85},"Length":1},"IncludedAt":null,"Index":45,"LastOnLine":true},
+        }
+       ],
+       "start": {"Type":"Let","Lexeme":"let","Literal":null,"LeadingTrivia":[{"Type":"EndInclude"},{"Type":"Newline"},{"Type":"BeginInclude"}],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":1,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/3.mbim","Line":1,"Column":4},"Length":3},"IncludedAt":null,"Index":10,"LastOnLine":true},
+       "end": {"Type":"Identifier","Lexeme":"]","Literal":"]","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":84},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":85},"Length":1},"IncludedAt":null,"Index":45,"LastOnLine":true},
+      }
+     ],
+     "start": {"Type":"Let","Lexeme":"let","Literal":null,"LeadingTrivia":[{"Type":"EndInclude"},{"Type":"Newline"},{"Type":"BeginInclude"}],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":1,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/2.mbim","Line":1,"Column":4},"Length":3},"IncludedAt":null,"Index":5,"LastOnLine":true},
+     "end": {"Type":"Identifier","Lexeme":"]","Literal":"]","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":84},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":85},"Length":1},"IncludedAt":null,"Index":45,"LastOnLine":true},
+    }
+   ],
+   "start": {"Type":"Let","Lexeme":"let","Literal":null,"LeadingTrivia":[{"Type":"ExpandedToken"},{"Type":"Newline"},{"Type":"BeginInclude"},{"Type":"ExpandedToken"},{"Type":"Newline"},{"Type":"BeginInclude"}],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":1,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":1,"Column":4},"Length":3},"IncludedAt":null,"Index":0,"LastOnLine":true},
+   "end": {"Type":"Identifier","Lexeme":"]","Literal":"]","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":84},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":85},"Length":1},"IncludedAt":null,"Index":45,"LastOnLine":true},
+  }
+ ],
+ "start": {"Type":"Let","Lexeme":"let","Literal":null,"LeadingTrivia":[{"Type":"ExpandedToken"},{"Type":"Newline"},{"Type":"BeginInclude"},{"Type":"ExpandedToken"},{"Type":"Newline"},{"Type":"BeginInclude"}],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":1,"Column":1},"End":{"Filename":"/home/Linus/.musubi/test/1.mbim","Line":1,"Column":4},"Length":3},"IncludedAt":null,"Index":0,"LastOnLine":true},
+ "end": {"Type":"Identifier","Lexeme":"]","Literal":"]","LeadingTrivia":[],"TrailingTrivia":[{"Type":"Newline"}],"DocString":null,"Range":{"Start":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":84},"End":{"Filename":"/home/Linus/Projects/cs/Musubi-passes-refactor/Musubi.Testing/factorial.mbi","Line":4,"Column":85},"Length":1},"IncludedAt":null,"Index":45,"LastOnLine":true},
+}

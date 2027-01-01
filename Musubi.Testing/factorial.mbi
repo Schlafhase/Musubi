@@ -1,0 +1,9 @@
+#include stdlib
+
+let
+  fac :=
+    rec (\fac.\n. ; rec is the Z fix-point combinator
+      n 1s (\p.n * (fac p))
+    )
+in
+  (fac 5s) | toString<ints>

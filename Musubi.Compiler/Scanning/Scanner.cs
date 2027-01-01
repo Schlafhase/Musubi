@@ -18,6 +18,9 @@ namespace Musubi.Compiler.Scanning
         }
     }
 
+    /// <summary>
+    /// Scans a source file into a list of tokens
+    /// </summary>
     public class Scanner(CompilationContext context)
     {
         private readonly string _source = context.Source.Content;
@@ -419,15 +422,16 @@ namespace Musubi.Compiler.Scanning
             _tokens.Add(
                 new(
                     type,
-                    currentLexeme(),
-                    _line,
-                    _column - (_current - _start),
-                    context.Source.File.FullName
+                    currentLexeme()
                 )
                 {
                     Literal = literal,
                     LeadingTrivia = [.. _currentLeadingTrivia],
                     Index = _tokens.Count,
+                    Range = new(
+                            new CodeLocation(context.Source.File.FullName, _line, _column - (_current - _start)),
+                            new CodeLocation(context.Source.File.FullName, _line, _column)
+                            )
                 }
             );
             _currentLeadingTrivia.Clear();

@@ -40,5 +40,13 @@ namespace Musubi.Tests
                 Assert.That(result.Context.ErrorLogger.Items, Is.Empty);
             }
         }
+
+        [Test]
+        public void TestRoundtrip()
+        {
+            ParserOut result = getResult(SharedValues.DifferentNodesAndIncludesSource, "roundtrip.mbi");
+
+            Assert.That(result.CST.ReconstructSource(), Is.EqualTo(SharedValues.DifferentNodesAndIncludesSource));
+        }
     }
 }

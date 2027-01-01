@@ -57,7 +57,12 @@ namespace Musubi.Tests
             TokenType.In,
             TokenType.EOF,
         ];
-
+        public const string DifferentNodesAndIncludesSource = """
+            #once
+            #include stdlib
+            #define zamn something
+            5c (+ 10) 1 | let x := 10, y := 20s in (3 *) zamn 'c' "hello world" [] [ 1 : 2 : 3 ]
+            """;
         public const string DirectivesSource = """
             #once
             #include basic.mbi

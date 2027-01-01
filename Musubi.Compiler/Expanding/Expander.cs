@@ -173,7 +173,7 @@ public sealed class Expander(
 
             foreach (Token c in content)
             {
-                addToken(c);
+                addToken(c with { Range = t.Range });
             }
 
             return;
@@ -196,6 +196,7 @@ public sealed class Expander(
 
         Token filenameToken = Advance();
         List<Token> moduleContent = [];
+        List<Trivia> EOFLeadingTrivia = [];
 
         if (filenameToken.Type != TokenType.Filename)
         {
@@ -214,7 +215,7 @@ public sealed class Expander(
 
         try
         {
-            moduleContent = getModule(target);
+            moduleContent = getModule(target, out EOFLeadingTrivia);
         }
         catch (FileNotFoundException)
         {
@@ -254,12 +255,13 @@ public sealed class Expander(
             {
                 addToken(mt);
             }
+            _extraLeadingTrivia.AddRange(EOFLeadingTrivia);
             _extraLeadingTrivia.Add(new EndInclude());
             _extraLeadingTrivia.AddRange(filenameToken.TrailingTrivia);
         }
     }
 
-    private List<Token> getModule(string target)
+    private List<Token> getModule(string target, out List<Trivia> extraLeadingTrivia)
     {
         string source = _fileResolver(target, input.Context.Source.Directory, out string fullPath);
 
@@ -279,19 +281,20 @@ public sealed class Expander(
             {
                 throw new DuplicateIncludeWarning();
             }
+            extraLeadingTrivia = [];
             return [];
         }
 
-        List<Token> expanded =
-        [
-            .. scan.Expand(
-                    _fileResolver,
-                    _includedFrom.Add(input.Context.Source.File.FullName),
-                    _alreadyIncluded,
-                    _macros
-                )
-                .Tokens.Where(t => t.Type != TokenType.EOF),
-        ];
+        List<Token> expanded = scan.Expand(
+            _fileResolver,
+            _includedFrom.Add(input.Context.Source.File.FullName),
+            _alreadyIncluded,
+            _macros
+        ).Tokens;
+
+        // remove EOF but preserve trivia
+        extraLeadingTrivia = expanded[^1].LeadingTrivia;
+        expanded.RemoveAt(expanded.Count - 1);
 
         _alreadyIncluded.Add(fullPath);
         _alreadyIncludedInCurrentDoc.Add(fullPath);

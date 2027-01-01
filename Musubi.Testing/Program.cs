@@ -1,18 +1,21 @@
-﻿using Musubi.Compiler;
+﻿using System.Text.Json;
+using Musubi.Compiler;
 using Musubi.Compiler.Expanding;
 using Musubi.Compiler.Parsing;
 using Musubi.Compiler.Scanning;
 
-static ParserOut getResult(string source, string filename)
-{
-    MusubiSource s = new(source, new FileInfo(filename));
-    CompilationContext c = new(s, new ErrorLogger());
-    return c.ScanTokens().Expand().Parse();
-}
+ErrorLogger e = new();
+e.FilenameToSource.Add(Path.GetFullPath("./factorial.mbi"), File.ReadAllText("./factorial.mbi"));
 
 string FacSourceNoIncludes = File.ReadAllText("./factorial.mbi");
-ParserOut result = getResult(FacSourceNoIncludes, "factorial.mbi");
-Console.WriteLine(result.CST.GetStringRepresentation(true));
 
-Console.WriteLine(result.CST.ToJson());
+MusubiSource s = new(FacSourceNoIncludes, new FileInfo("./factorial.mbi"));
+CompilationContext c = new(s, e);
+ExpanderOut expanded = c.ScanTokens().Expand();
+ParserOut result = expanded.Parse();
+
+Console.WriteLine(result.CST.ReconstructSource());
+
+e.ReportAll();
+
 File.WriteAllText("json.json", result.CST.ToJson());

@@ -98,5 +98,81 @@ namespace Musubi.Compiler.CST
 
             return sb.ToString();
         }
+
+        public string ReconstructSource()
+        {
+            int includeDepth = 0;
+            int macroDepth = 0;
+            return ReconstructSource(ref includeDepth, ref macroDepth);
+        }
+
+        public string ReconstructSource(ref int includeDepth, ref int macroDepth)
+        {
+            StringBuilder sb = new();
+
+            if (this is SyntaxError)
+            {
+                throw new InvalidOperationException(
+                    "Source has syntax errors. CST is not complete"
+                );
+            }
+
+            if (this is CSTNonLeaf nl)
+            {
+                foreach (CSTNode child in nl.Children)
+                {
+                    sb.Append(child.ReconstructSource(ref includeDepth, ref macroDepth));
+                }
+                return sb.ToString();
+            }
+
+            void handleTrivia(Trivia t, ref int includeDepth, ref int macroDepth)
+            {
+                switch (t)
+                {
+                    case BeginInclude:
+                        includeDepth++;
+                        break;
+                    case EndInclude:
+                        includeDepth--;
+                        break;
+                    case BeginMacro:
+                        macroDepth++;
+                        break;
+                    case EndMacro:
+                        macroDepth--;
+                        break;
+                }
+            }
+
+            if (Start.Range == End.Range)
+            {
+                foreach (Trivia lt in Start.LeadingTrivia)
+                {
+                    if (includeDepth == 0 && macroDepth == 0)
+                    {
+                        sb.Append(lt.ToString());
+                    }
+                    handleTrivia(lt, ref includeDepth, ref macroDepth);
+                }
+                if (includeDepth == 0 && macroDepth == 0)
+                {
+                    sb.Append(Start.Lexeme);
+                }
+                foreach (Trivia tt in Start.TrailingTrivia)
+                {
+                    if (includeDepth == 0 && macroDepth == 0)
+                    {
+                        sb.Append(tt.ToString());
+                    }
+                    handleTrivia(tt, ref includeDepth, ref macroDepth);
+                }
+                return sb.ToString();
+            }
+
+            throw new InvalidOperationException(
+                $"Node with no children must be leaf node (start = end). Node was: {ToJson()}"
+            );
+        }
     }
 }
