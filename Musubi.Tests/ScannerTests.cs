@@ -14,7 +14,11 @@ namespace Musubi.Tests
         [SetUp]
         public void SetUp()
         {
-            _errors = new();
+            _errors = new(
+                SystemFileLookup.DefaultFileResolverWithExtraPaths(
+                    new Dictionary<string, string> { { "unterminatedString.mbi", "\"" } }
+                )
+            );
         }
 
         private ScannerOut getResult(string source, string filename)
@@ -30,12 +34,6 @@ namespace Musubi.Tests
         {
             ScannerOut result = getResult("", "empty.mbi");
             Assert.That(result.Tokens.Select(t => t.Type), Is.EqualTo(new[] { TokenType.EOF }));
-        }
-
-        [Test]
-        public void TestOnePlusOne()
-        {
-            Assert.That(1 + 1, Is.EqualTo(2));
         }
 
         [Test]
@@ -294,10 +292,7 @@ namespace Musubi.Tests
                 reconstructed.Append(string.Concat(t.TrailingTrivia.Select(tr => tr.ToString())));
             }
 
-            Assert.That(
-                reconstructed.ToString(),
-                Is.EqualTo(SharedValues.BinaryArithmeticsSource)
-            );
+            Assert.That(reconstructed.ToString(), Is.EqualTo(SharedValues.BinaryArithmeticsSource));
         }
     }
 }

@@ -13,19 +13,16 @@ public readonly struct ExpanderOut
     public ExpanderOut() { }
 }
 
-public delegate string FileResolver(string target, string from, out string resolvedTo);
-
 public static class ScannerOutExpandExtension
 {
     public static ExpanderOut Expand(
         this ScannerOut input,
-        FileResolver? fileResolver = null,
         ImmutableHashSet<string>? includedFrom = null,
         HashSet<string>? alreadyIncluded = null,
         Dictionary<string, List<Token>>? macros = null
     )
     {
-        Expander e = new(input, fileResolver, includedFrom, alreadyIncluded, macros);
+        Expander e = new(input, includedFrom, alreadyIncluded, macros);
         return e.Expand();
     }
 }
@@ -34,16 +31,14 @@ public static class ScannerOutExpandExtension
 /// Expands macros and includes
 /// </summary>
 /// <param name="input">Output from the scanner</param>
-/// <param name="fileResolver">function that takes a filepath to a target file and a filepath to the source file and returns the content of the target file</param>
 public sealed class Expander(
     ScannerOut input,
-    FileResolver? fileResolver = null,
     ImmutableHashSet<string>? includedFrom = null,
     HashSet<string>? alreadyIncluded = null,
     Dictionary<string, List<Token>>? macros = null
 ) : Consumer<Token>
 {
-    private readonly FileResolver _fileResolver = fileResolver ?? FileLookup.DefaultFileResolver;
+    private readonly FileResolver _fileResolver = input.Context.FileResolver;
     private readonly ImmutableHashSet<string> _includedFrom = includedFrom ?? [];
     private readonly HashSet<string> _alreadyIncluded = alreadyIncluded ?? [];
     private readonly HashSet<string> _alreadyIncludedInCurrentDoc = [];
@@ -267,7 +262,8 @@ public sealed class Expander(
 
         CompilationContext moduleContext = new(
             new MusubiSource(source, new FileInfo(fullPath)),
-            errorLogger
+            errorLogger,
+            _fileResolver
         );
 
         ScannerOut scan = moduleContext.ScanTokens();
@@ -286,7 +282,6 @@ public sealed class Expander(
         }
 
         List<Token> expanded = scan.Expand(
-            _fileResolver,
             _includedFrom.Add(input.Context.Source.File.FullName),
             _alreadyIncluded,
             _macros

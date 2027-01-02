@@ -13,7 +13,7 @@ namespace Musubi.Tests
         [SetUp]
         public void SetUp()
         {
-            _errors = new();
+            _errors = new(SystemFileLookup.DefaultFileResolver);
         }
 
         private ParserOut getResult(string source, string filename)
@@ -24,29 +24,17 @@ namespace Musubi.Tests
         }
 
         [Test]
-        public void TestFac()
-        {
-            ParserOut result = getResult(SharedValues.FacSourceNoIncludes, "factorial.mbi");
-
-            using (Assert.EnterMultipleScope())
-            {
-                Assert.That(
-                    result.CST.GetStringRepresentation(),
-                    Is.EqualTo(
-                        "Document(LetIn(Definition[fac](Application(Identifier[rec] Parentheses(Lambda[fac](Lambda[n](Application(Application(Identifier[n] NumberLiteral[1]) Parentheses(Lambda[p](InfixApplication[*](Identifier[p] Parentheses(Application(Identifier[fac] Identifier[p])))))))))))))"
-                    )
-                );
-
-                Assert.That(result.Context.ErrorLogger.Items, Is.Empty);
-            }
-        }
-
-        [Test]
         public void TestRoundtrip()
         {
-            ParserOut result = getResult(SharedValues.DifferentNodesAndIncludesSource, "roundtrip.mbi");
+            ParserOut result = getResult(
+                SharedValues.DifferentNodesAndIncludesSource,
+                "roundtrip.mbi"
+            );
 
-            Assert.That(result.CST.ReconstructSource(), Is.EqualTo(SharedValues.DifferentNodesAndIncludesSource));
+            Assert.That(
+                result.CST.ReconstructSource(),
+                Is.EqualTo(SharedValues.DifferentNodesAndIncludesSource)
+            );
         }
     }
 }

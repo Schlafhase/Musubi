@@ -1,4 +1,4 @@
-
+// TODO: make file lookup better (it doesn't work at all right now)
 namespace Musubi.Compiler
 {
     public enum Severity
@@ -20,10 +20,9 @@ namespace Musubi.Compiler
         int Length
     ) : Diagnostic(Message, Kind);
 
-    public class ErrorLogger
+    public class ErrorLogger(FileResolver fileResolver)
     {
         public bool HasErrors { get; private set; }
-        public readonly Dictionary<string, string> FilenameToSource = [];
         public IReadOnlyList<Diagnostic> Items => _items;
 
         private readonly List<Diagnostic> _items = [];
@@ -50,10 +49,7 @@ namespace Musubi.Compiler
 
         public void ReportWithLocation(DiagnosticWithLocation item)
         {
-            if (!FilenameToSource.TryGetValue(item.Filename, out var source))
-            {
-                throw new KeyNotFoundException($"No source for {item.Filename} was provided");
-            }
+            string source = fileResolver(item.Filename, ".", out _);
             int length = item.Length >= 1 ? item.Length : 1;
             string[] lines = source.Split('\n');
             int line = item.Line > lines.Length ? lines.Length : item.Line;

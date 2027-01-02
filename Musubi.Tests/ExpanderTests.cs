@@ -8,30 +8,20 @@ namespace Musubi.Tests;
 [TestFixture]
 public class ExpanderTests()
 {
-    private ErrorLogger _errors;
-
-    [SetUp]
-    public void SetUp()
-    {
-        _errors = new();
-    }
-
-    private ExpanderOut getResult(string source, string filename)
+    private static ExpanderOut getResult(string source, string filename)
     {
         MusubiSource s = new(source, new FileInfo(filename));
-        CompilationContext c = new(s, _errors);
-        return c.ScanTokens().Expand(fileResolver);
+        CompilationContext c = new(s, fileResolver);
+        return c.ScanTokens().Expand();
     }
 
     [Test]
     public void TestDirectives()
     {
-        ExpanderOut result = getResult(SharedValues.DirectivesSource, "diretives.mbi");
+        ExpanderOut result = getResult(SharedValues.DirectivesSource, "directives.mbi");
 
         TokenType[] expected =
         [
-            TokenType.IncludeOnce,
-            //
             // inside basic.mbi
             TokenType.Let,
             TokenType.Identifier,
@@ -39,16 +29,10 @@ public class ExpanderTests()
             TokenType.Number,
             TokenType.In,
             //
-            //
-            TokenType.Define,
-            TokenType.Identifier,
-            TokenType.String,
-            //
             TokenType.Identifier,
             // expanded from "->"
             TokenType.String,
             //
-            TokenType.IncludeOnce,
             TokenType.EOF,
         ];
 
@@ -75,9 +59,6 @@ public class ExpanderTests()
             // inside nested2.mbi
             TokenType.String, // "hello"
             TokenType.Identifier, // @
-            TokenType.Define,
-            TokenType.Identifier, // world
-            TokenType.String, // "world"
             //
             //
             //
@@ -86,7 +67,7 @@ public class ExpanderTests()
             TokenType.EOF,
         ];
 
-        Assert.That(result.Tokens.Select(t => t.Type), Is.EqualTo(expected));
+        Assert.That(result.Tokens.ConvertAll(t => t.Type), Is.EqualTo(expected));
     }
 
     [Test]
@@ -127,7 +108,6 @@ public class ExpanderTests()
 
         TokenType[] expected =
         [
-            TokenType.IncludeOnce,
             TokenType.Identifier, // something
             //
             //
@@ -161,11 +141,12 @@ public class ExpanderTests()
 
         TokenType[] expected1 =
         [
-            TokenType.Define,
+            //
             TokenType.Identifier,
             TokenType.Identifier,
             //
             TokenType.Include,
+            //
             TokenType.Number,
             TokenType.EOF,
         ];

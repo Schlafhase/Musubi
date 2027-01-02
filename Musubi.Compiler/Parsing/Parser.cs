@@ -63,7 +63,7 @@ public class Parser(ExpanderOut input) : Consumer<Token>
     public ParserOut Parse()
     {
         CSTNode root = document();
-        if (!EndReached() || Source[_current].Type is not TokenType.EOF)
+        if (!EndReached())
         {
             errorLogger.AddDiagnostic(
                 Peek().Range,
@@ -79,6 +79,7 @@ public class Parser(ExpanderOut input) : Consumer<Token>
     {
         _start.Push(_current);
         CSTNode toplevel = expression();
+        expect(TokenType.EOF);
 
         Document doc = initNode<Document>();
         doc.Root = toplevel;

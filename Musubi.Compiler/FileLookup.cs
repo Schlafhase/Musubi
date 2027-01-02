@@ -1,6 +1,8 @@
 namespace Musubi.Compiler
 {
-    public static class FileLookup
+    public delegate string FileResolver(string target, string from, out string resolvedTo);
+
+    public static class SystemFileLookup
     {
         public static readonly List<string> MusubiLibraryDirs =
         [
@@ -10,7 +12,28 @@ namespace Musubi.Compiler
             ),
         ];
 
-        public static string DefaultFileResolver(string path, string relativeTo, out string resolvedTo)
+        public static FileResolver DefaultFileResolverWithExtraPaths(
+            Dictionary<string, string> extraPaths
+        )
+        {
+            string resolve(string path, string relativeTo, out string resolvedTo)
+            {
+                if (extraPaths.TryGetValue(path, out string? source))
+                {
+                    resolvedTo = path;
+                    return source;
+                }
+
+                return DefaultFileResolver(path, relativeTo, out resolvedTo);
+            }
+            return resolve;
+        }
+
+        public static string DefaultFileResolver(
+            string path,
+            string relativeTo,
+            out string resolvedTo
+        )
         {
             resolvedTo = GetPath(path, relativeTo);
             return File.ReadAllText(resolvedTo);
